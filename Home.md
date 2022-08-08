@@ -105,7 +105,7 @@ Lines produced by `last-tool` will ALWAYS start with a bracketed qualifier.  In 
 * `[ OK ]` - (green) A success line.  Something good has happened, and we're proud of it.
 * `[INFO]` - (white) An FYI line.
 * `[WARN]` - (yellow) A warning line. Something non-fatal happened, but we should be aware of it.
-* `[FAIL]` - (red) A failure line.  `last-tool` will keep going in order to do all that can be done
+* `[FAIL]` - (red) A failure line.  Something failed miserably, but `last-tool` will keep going in order to do all that can be done.
 
 Lines without a bracketed qualifier originate from utilities that `last-tool` runs.  As an example, when we run `last-tool --nodeps enforce last-software` we get the output from `git` as each repository is pulled.
 
