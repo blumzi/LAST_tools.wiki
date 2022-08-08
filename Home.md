@@ -1,6 +1,6 @@
 # Welcome to the **last-tool**  wiki!
 
-`Last-tool` is a bundle of utilities meant to facilitate the installation and the continuous maintenance of a **LAST** machine.
+`Last-tool` is a bundle of utilities meant to facilitate the installation and continuous maintenance of a **LAST** machine.
 
 The main utility in the bundle is `last-tool`, but there are some additional special-purpose tools that come with the bundle.
 
