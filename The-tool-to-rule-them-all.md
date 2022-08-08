@@ -16,13 +16,6 @@ The main utility in the bundle is `last-tool`, but there are some additional spe
   * The network works (the **network** section was enforced).
   * The _git_ package is installed (the **ubuntu-packages** section was enforced).
     * This, in turn, works only if _apt_ works (the **apt** section has been enforced)
-
-# Where to go next
-* Additional tools bundled with `last-tool`
-* The various `last-tool` sections
-* Tips and gotcha's
-* Packaging and delivery
-* Versioning and distribution
 * If we're sure we can disregard the inter-dependencies (e.g. we're sure that they have already been enforced before), we can run `last-tool` with the `--nodeps` (or `-n`) flag, to make things happen faster.
 
 The following command will show all the currently defined sections and their dependencies:
