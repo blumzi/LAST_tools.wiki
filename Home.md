@@ -5,7 +5,7 @@
 The main utility in the bundle is `last-tool`, but there are some additional special-purpose tools that come with the bundle.
 
 
-## `last-tool` theory of operation
+## Theory of operation
 
 `last-tool` tries to "_do the right thing_".  This may sound presumptious, but it's a best-effort :-)
 
