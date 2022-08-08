@@ -1,4 +1,4 @@
-# Welcome to the **last-tool**  wiki!
+# Abstract
 
 `Last-tool` is a bundle of utilities meant to facilitate the installation and continuous maintenance of a **LAST** machine.
 
