@@ -11,7 +11,34 @@ The main utility in the bundle is `last-tool`, but there are some additional spe
 
 * The workload is split into a series of _sections_.
 * Each _section_ has a pre-defined _policy_.
-* `last-tool` can either **show**, **check** or **enforce** these _policies_.
+* `last-tool` can either **show**, **check** or **enforce** the _policies_ of either all or just for a specified list of _sections_.
+* The _sections_ are inter-dependant.  For example, one can only enforce the policy for the **last-software** section if and only if:
+  * The network works (the **network** section was enforced).
+  * The _git_ package is installed (the **ubuntu-packages** section was enforced).
+    * This, in turn, works only if _apt_ works (the **apt** section has been enforced)
+* If we're sure we can disregard the inter-dependencies (e.g. we're sure that they have already been enforced before), we can run `last-tool` with the `--nodeps` (or `-n`) flag, to make things happen faster.
+
+The following command will show all the currently defined sections and their dependencies:
+
+```
+root@last06w:/home/ocs# last-tool list-sections
+[INFO]    Section              Description                                                      Requires
+[INFO]    -------              -----------                                                      --------
+[INFO]    apt                  Configures Apt                                                   network
+[INFO]    bios                 Manages the machine's BIOS settings                              
+[INFO]    catalogs             Handles the LAST catalogs                                        filesystems network
+[INFO]    filesystems          Manages the exporting/mounting of filesystems                    network ubuntu-packages
+[INFO]    hostname             Manages stuff related to the machine's host name                 
+[INFO]    last-software        Manages our own LAST software                                    user ubuntu-packages
+[INFO]    matlab               Manages the MATLAB installation                                  user apt last-software
+[INFO]    network              Configures the LAST network                                      
+[INFO]    postgres             Maintains PostgreSQL on last0                                    network
+[INFO]    profile              Manages profile files                                            
+[INFO]    ssh                  Configures ssh client                                            user hostname ubuntu-packages
+[INFO]    time                 Manages the LAST project time syncronization                     network
+[INFO]    ubuntu-packages      Manages additional Ubuntu packages needed by LAST                apt
+[INFO]    user                 Manages the "ocs" user  
+```
 
 ## Getting help
 
@@ -69,3 +96,16 @@ root@last06w:/home/ocs# last-tool --help
 
 
 ```
+
+## How to figure out the output
+
+When we run `last-tool` we can get output either form `last-tool` itself or from other utilities that `last-tool` calls internally.
+
+Lines produced by `last-tool` will ALWAYS start with a bracketed qualifier.  In real-life the word within the brackets will be colored, but in solidarity with our color-blind friend they are brought here in black-and-white :-)
+* `[ OK ]` - (green) A success line.  Something good has happened, and we're proud of it.
+* `[INFO]` - (white) An FYI line.
+* `[WARN]` - (yellow) A warning line. Something non-fatal happened, but we should be aware of it.
+* `[FAIL]` - (red) A failure line.  `last-tool` will keep going in order to do all that can be done
+
+Lines without a bracketed qualifier originate from utilities that `last-tool` runs.  As an example, when we run `last-tool --nodeps enforce last-software` we get the output from `git` as each repository is pulled.
+
