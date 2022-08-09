@@ -13,15 +13,18 @@ The main utility in the bundle is `last-tool`, but there are some additional spe
 * Each _section_ has a pre-defined _policy_.
 * `last-tool` can either **show**, **check** or **enforce** the _policies_ of either all or just for a specified list of _sections_.
 * The _sections_ are inter-dependant.  For example, one can only enforce the policy for the **last-software** section if and only if:
-  * The network works (the **network** section was enforced).
-  * The _git_ package is installed (the **ubuntu-packages** section was enforced).
-    * This, in turn, works only if _apt_ works (the **apt** section has been enforced)
+  1. The network works (the **network** _section_ was enforced).
+  2. The _git_ package is installed (the **ubuntu-packages** _section_ was enforced).
+  3. This, in turn, works only if _apt_ works (the **apt** _section_ has been enforced)
 * If we're sure we can disregard the inter-dependencies (e.g. we're sure that they have already been enforced before), we can run `last-tool` with the `--nodeps` (or `-n`) flag, to make things happen faster.
 
 The following command will show all the currently defined sections and their dependencies:
 
-```
+```bash
 root@last06w:/home/ocs# last-tool list-sections
+```
+Output:
+```
 [INFO]    Section              Description                                                      Requires
 [INFO]    -------              -----------                                                      --------
 [INFO]    apt                  Configures Apt                                                   network
@@ -46,7 +49,9 @@ There is a main-level help and each _section_ can have it's own specific help.  
 
 ```bash
 root@last06w:/home/ocs# last-tool --help
-
+```
+Output:
+```
 [SECT] Global help
 
     The LAST installation policy is anything and everything that differentiates a LAST installation
@@ -99,13 +104,13 @@ root@last06w:/home/ocs# last-tool --help
 
 ## How to figure out the output
 
-When we run `last-tool` we can get output either form `last-tool` itself or from other utilities that `last-tool` calls internally.
+When we run `last-tool` we get output either form `last-tool` itself or from other utilities that `last-tool` calls internally.
 
-Lines produced by `last-tool` will ALWAYS start with a bracketed qualifier.  In real-life the word within the brackets will be colored, but in solidarity with our color-blind friend they are brought here in black-and-white :-)
+Lines produced by `last-tool` will _ALWAYS_ start with a bracketed qualifier.  In real-life the word within the brackets will be colored but, in solidarity with our color-challenged friends, they are brought here in black-and-white :-)
 * `[ OK ]` - (green) A success line.  Something good has happened, and we're proud of it.
 * `[INFO]` - (white) An FYI line.
 * `[WARN]` - (yellow) A warning line. Something non-fatal happened, but we should be aware of it.
-* `[FAIL]` - (red) A failure line.  Something failed miserably, but `last-tool` will keep going in order to do all that can be done.
+* `[FAIL]` - (red) A failure line.  Something failed miserably. `last-tool` will keep going in order to do all that can be done.
 * `[SECT]` - (blue) Denotes the start of output for a new _section_.
 
 Lines without a bracketed qualifier originate from utilities that `last-tool` runs.  As an example, when we run `last-tool --nodeps enforce last-software` we get the output from `git` as each repository is pulled.
