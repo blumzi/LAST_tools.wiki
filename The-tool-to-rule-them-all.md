@@ -5,7 +5,7 @@
 The main utility in the bundle is `last-tool`, but there are some additional special-purpose tools that come with the bundle.
 
 
-## Theory of operation
+# Theory of operation
 
 `last-tool` tries to "_do the right thing_".  This may sound presumptious, but it's a best-effort :-)
 
@@ -43,7 +43,7 @@ Output:
 [INFO]    user                 Manages the "ocs" user  
 ```
 
-## Getting help
+# Getting help
 
 There is a main-level help and each _section_ can have it's own specific help.  At this point-in-time this is what you get:
 
@@ -115,10 +115,15 @@ Lines produced by `last-tool` will _ALWAYS_ start with a bracketed qualifier.  I
 
 Lines without a bracketed qualifier originate from utilities that `last-tool` runs.  As an example, when we run `last-tool --nodeps enforce last-software` we get the output from `git` as each repository is pulled.
 
-# Where to go next?
-* All the `last-tool` [sections](sections) in detail.
-* Other [tools](tools) in the bundle.
-* [Tips and tricks](tips_and_tricks)
-* [Packaging](packaging), delivery and installation.
-* What [version](versioning) is installed on this machine?
-* What does the [future](future) hold?
+# Where does `last-tool` get the information it needs
+## Containers
+## Configuration files
+
+# What next?
+## The various `last-tool` [sections](sections) in detail.
+## Other [tools](tools) in the bundle.
+## [Tips and tricks](tips_and_tricks)
+## [Packaging](packaging), delivery and installation.
+## What [version](versioning) is installed on this machine?
+## `last-tool` source code organization
+## What does the [future](future) hold?
