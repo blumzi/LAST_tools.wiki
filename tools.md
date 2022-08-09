@@ -14,7 +14,7 @@ last-fetch-from-github  last-lights  last-matlab  last-pswitch  last-tool  last-
 
 Let's talk about them one-by-one!
 
-## The github fetcher [source](https://github.com/blumzi/LAST_tools/blob/main/bin/last-fetch-from-github)
+## The github fetcher [(source)](https://github.com/blumzi/LAST_tools/blob/main/bin/last-fetch-from-github)
 This is a stand-alone tool, i.e. it has it's own help, you're welcome to try it :-)
 ```bash
 ocs@last0:~$ last-fetch-from-github -h
@@ -67,7 +67,7 @@ Why is it a separate tool?
 
 The tool uses the [github-repos](https://github.com/blumzi/LAST_tools/blob/main/files/github-repos) and [github-tokens](https://github.com/blumzi/LAST_tools/blob/main/files/you-wish-dont-you) files.
 
-## The light bringer [source](https://github.com/blumzi/LAST_tools/blob/main/bin/last-lights)
-## Our very own MATLAB wrapper [source](https://github.com/blumzi/LAST_tools/blob/main/bin/last-matlab)
-## The power switch ruler [source](https://github.com/blumzi/LAST_tools/blob/main/bin/last-pswitch)
-## Just bring on those `FITS` [source](https://github.com/blumzi/LAST_tools/blob/main/bin/last-watch-fits)
+## The light bringer [(source)](https://github.com/blumzi/LAST_tools/blob/main/bin/last-lights)
+## Our very own MATLAB wrapper [(source)](https://github.com/blumzi/LAST_tools/blob/main/bin/last-matlab)
+## The power switch ruler [(source)](https://github.com/blumzi/LAST_tools/blob/main/bin/last-pswitch)
+## Just bring on those `FITS` [(source)](https://github.com/blumzi/LAST_tools/blob/main/bin/last-watch-fits)
