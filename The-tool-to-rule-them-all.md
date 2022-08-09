@@ -106,6 +106,7 @@ Lines produced by `last-tool` will ALWAYS start with a bracketed qualifier.  In 
 * `[INFO]` - (white) An FYI line.
 * `[WARN]` - (yellow) A warning line. Something non-fatal happened, but we should be aware of it.
 * `[FAIL]` - (red) A failure line.  Something failed miserably, but `last-tool` will keep going in order to do all that can be done.
+* `[SECT]` - (blue) Denotes the start of output for a new _section_.
 
 Lines without a bracketed qualifier originate from utilities that `last-tool` runs.  As an example, when we run `last-tool --nodeps enforce last-software` we get the output from `git` as each repository is pulled.
 
