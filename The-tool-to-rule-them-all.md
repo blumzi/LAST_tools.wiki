@@ -115,7 +115,7 @@ Lines produced by `last-tool` will _ALWAYS_ start with a bracketed qualifier.  I
 
 Lines without a bracketed qualifier originate from utilities that `last-tool` runs.  As an example, when we run `last-tool --nodeps enforce last-software` we get the output from `git` as each repository is pulled.
 
-# Where does `last-tool` get the information it needs
+# Where's all the stuff?
 `last-tool` uses
 * [Configuration files](#configuration_files)
 * [Containers](#containers)
