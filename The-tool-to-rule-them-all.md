@@ -117,9 +117,9 @@ Lines without a bracketed qualifier originate from utilities that `last-tool` ru
 
 # Where does `last-tool` get the information it needs
 `last-tool` uses
-* Configuration files
-* Containers
-* Remote repositories (`apt` and `github`)
+* [Configuration files](#configuration_files)
+* [Containers](#containers)
+* [Remote repositories](#repositories) (`apt` and `github`)
 
 ## Configuration files
 The static configuration information needed by `last-tool` resides in files under the `/usr/local/share/last-tool/files` directory.  They are part of the `last-tool` Debian package that gets installed on each LAST machine.
