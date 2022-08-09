@@ -116,14 +116,84 @@ Lines produced by `last-tool` will _ALWAYS_ start with a bracketed qualifier.  I
 Lines without a bracketed qualifier originate from utilities that `last-tool` runs.  As an example, when we run `last-tool --nodeps enforce last-software` we get the output from `git` as each repository is pulled.
 
 # Where does `last-tool` get the information it needs
-## Containers
+`last-tool` uses
+* Configuration files
+* Containers
+* Remote repositories (`apt` and `github`)
+
 ## Configuration files
+The static configuration information needed by `last-tool` resides in files under the `/usr/local/share/last-tool/files` directory.  They are part of the `last-tool` Debian package that gets installed on each LAST machine.
+
+The idea is that files with a well known destination in the Linux file system reside under `root`.  Other, which are `last-tool` specific, reside in the upper directory (some re-organization needed).
+
+Here they are (well, at least were, today :-)
+
+```bash
+ocs@last0:~$ tree /usr/local/share/last-tool/files
+```
+Output:
+```
+/usr/local/share/last-tool/files/
+├── github-repos
+├── github-tokens
+├── info
+├── last-pipeline.service
+├── last.sh
+├── last-syncer
+├── MACmap
+├── matlab-releases
+│   └── R2020b
+│       ├── file-installation-keys
+│       └── licenses
+│           ├── 18-c0-4d-82-1d-ff
+│           ├── 18-c0-4d-82-1e-0b
+│           ├── b4-2e-99-a8-6b-c6
+│           ├── d8-5e-d3-03-d9-b5
+│           ├── d8-5e-d3-03-d9-b6
+│           ├── d8-5e-d3-03-d9-c7
+│           ├── d8-5e-d3-03-d9-c9
+│           ├── d8-5e-d3-03-dc-1a
+│           ├── d8-5e-d3-04-14-d3
+│           ├── d8-5e-d3-04-dc-0a
+│           ├── d8-5e-d3-04-dc-21
+│           ├── d8-5e-d3-04-dc-23
+│           ├── d8-5e-d3-04-dc-31
+│           ├── d8-5e-d3-04-dc-39
+│           ├── d8-5e-d3-04-df-72
+│           ├── d8-5e-d3-04-e0-e0
+│           ├── d8-5e-d3-04-ed-ec
+│           ├── d8-5e-d3-04-ed-ee
+│           ├── d8-5e-d3-05-04-74
+│           ├── d8-5e-d3-05-04-c9
+│           ├── d8-5e-d3-05-0a-fc
+│           └── d8-5e-d3-05-0b-41
+├── root
+│   ├── etc
+│   │   ├── apt
+│   │   │   └── sources.list.d
+│   │   │       └── last-container.list
+│   │   └── matlab
+│   │       └── debconf
+│   ├── home
+│   │   └── ocs
+│   └── usr
+│       └── share
+│           └── applications
+│               ├── CME2.desktop
+│               ├── google-chrome.desktop
+│               └── matlab.desktop
+└── ubuntu-packages
+```
+
+All the gorry details, for the [configuration](configfiles) aficionados.
+
+## Containers
 
 # What next?
-## The various `last-tool` [sections](sections) in detail.
-## Other [tools](tools) in the bundle.
-## [Tips and tricks](tips_and_tricks)
-## [Packaging](packaging), delivery and installation.
-## What [version](versioning) is installed on this machine?
-## `last-tool` source code organization
-## What does the [future](future) hold?
+* The various `last-tool` [sections](sections) in detail.
+* Other [tools](tools) in the bundle.
+* [Tips and tricks](tips_and_tricks)
+* [Packaging](packaging), delivery and installation.
+* What [version](versioning) is installed on this machine?
+* `last-tool` source code organization
+* What does the [future](future) hold?
