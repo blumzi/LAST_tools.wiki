@@ -188,6 +188,20 @@ Output:
 All the gorry details, for the [configuration](configfiles) aficionados.
 
 ## Containers
+A `container` is a directory with a well defined contents.  It contains stuff that:
+* Is needed by the LAST installation
+* Cannot be directly reached on the Internet (e.g. via `apt` repositories).  Things like:
+  * Software packages like _nomachine_ and the _QHY_ SDK.
+  * The _WINE_ **_C:_** contents.
+* Is too bulky to be delivered within the `last-tool` Debian package.  Most prominently, the Astronomical catalogs.
+
+`last-tool` searches for containers along the path defined by the **`LAST_CONTAINER_PATH`** environment variable, so it can be set on a per-run fashion.
+
+It works like this (see [lib/container.sh](https://github.com/blumzi/LAST_tools/blob/main/lib/container.sh)):
+* The **`LAST_CONTAINER_PATH`** is taken from the environment
+* If there is a disk with the pre-defined label **`LAST-CONTAINER`**, it is mounted and the mount point is appended to **`LAST_CONTAINER_PATH`**.  This will automatically detect and use USB disk drives attached to the current machine.
+* The default container resides in `/last0/data2/LAST-CONTAINER` on `last0`, and is auto-mounted to the other **LAST** machines in `/last0/LAST-CONTAINER`
+* Once the **`LAST_CONTAINER_PATH`** has been constructed, `last-tool` searches for what it needs along it (e.g. catalogs, MATLAB licenses, packages, etc.)
 
 # What next?
 * The various `last-tool` [sections](sections) in detail.
