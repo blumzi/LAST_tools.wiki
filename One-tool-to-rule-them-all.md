@@ -43,6 +43,20 @@ Output:
 [INFO]    user                 Manages the "ocs" user  
 ```
 
+# When do we use `last-tool`?
+## Installation
+
+We get our machines pre-installed with Ubuntu Linux, v20.04 from the vendor and the Weizmann IT department.
+* We consider this as being the **_basic_** installation.
+* We consider a fully operational machine as having an **_operational_** installation.
+
+We use `last-tool` to bring the **_basic_** installation to an **_operational_** one.
+
+## Maintenance
+`last-tool` can also be used on a daily basis, in order to update the machine whenever:
+* A new version of `last-tool` is available (e.g. one that also installs the database on last0)
+* New last-software has been developed and we want to get the current machine up-to-date.
+
 # Getting help
 
 There is a main-level help and each _section_ can have it's own specific help.  At this point-in-time this is what you get:
