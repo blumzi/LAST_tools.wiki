@@ -119,7 +119,7 @@ Lines without a bracketed qualifier originate from utilities that `last-tool` ru
 `last-tool` uses
 * [Configuration files](#configuration_files)
 * [Containers](#containers)
-* [Remote repositories](#repositories) (`apt` and `github`)
+* [Repositories](#repositories) (`apt` and `github`)
 
 ## Configuration files
 The static configuration information needed by `last-tool` resides in files under the `/usr/local/share/last-tool/files` directory.  They are part of the `last-tool` Debian package that gets installed on each LAST machine.
@@ -198,10 +198,12 @@ A `container` is a directory with a well defined contents.  It contains stuff th
 `last-tool` searches for containers along the path defined by the **`LAST_CONTAINER_PATH`** environment variable, so it can be set on a per-run fashion.
 
 It works like this (see [lib/container.sh](https://github.com/blumzi/LAST_tools/blob/main/lib/container.sh)):
-* The **`LAST_CONTAINER_PATH`** is taken from the environment
-* If there is a disk with the pre-defined label **`LAST-CONTAINER`**, it is mounted and the mount point is appended to **`LAST_CONTAINER_PATH`**.  This will automatically detect and use USB disk drives attached to the current machine.
-* The default container resides in `/last0/data2/LAST-CONTAINER` on `last0`, and is auto-mounted to the other **LAST** machines in `/last0/LAST-CONTAINER`
+* The initial **`LAST_CONTAINER_PATH`** is taken from the environment
+* If there is a disk with the pre-defined label **`LAST-CONTAINER`**, it is mounted and the mount point is _appended_ to **`LAST_CONTAINER_PATH`**.  This will automatically detect and use USB disk drives attached to the current machine.
+* The default container resides in `/last0/data2/LAST-CONTAINER` on `last0`, and is auto-mounted to the other **LAST** machines in `/last0/LAST-CONTAINER`.  If it is available (i.e. last0 is up and the network and automount work :-), it is _appended_ to **`LAST_CONTAINER_PATH`**.
 * Once the **`LAST_CONTAINER_PATH`** has been constructed, `last-tool` searches for what it needs along it (e.g. catalogs, MATLAB licenses, packages, etc.)
+
+## Repositories
 
 # What next?
 * The various `last-tool` [sections](sections) in detail.
