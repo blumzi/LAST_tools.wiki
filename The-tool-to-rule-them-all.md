@@ -126,7 +126,7 @@ The static configuration information needed by `last-tool` resides in files unde
 
 The idea is that files with a well known destination in the Linux file system reside under `root`.  Other, which are `last-tool` specific, reside in the upper directory (some re-organization needed).
 
-Here they are (well, at least were, today :-)
+Here they are (well, at least _were_, today :-)
 
 ```bash
 ocs@last0:~$ tree /usr/local/share/last-tool/files
