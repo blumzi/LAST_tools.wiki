@@ -16,3 +16,5 @@ Build-machine: last0
 The `Git-commit` is the latest one at the `Build-time`.
 
 It is our sincere hope that at **ALL** the **LAST** machines run the same `last-tool` version at _any_ given time.
+
+# Ok, but how do we install the latest version?
