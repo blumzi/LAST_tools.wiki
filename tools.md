@@ -145,5 +145,58 @@ Output:
 
         last-matlab [[arg] ...]
 ```
-## The power switch ruler [(source)](https://github.com/blumzi/LAST_tools/blob/main/bin/last-pswitch)
-## Just bring on those `FITS` [(source)](https://github.com/blumzi/LAST_tools/blob/main/bin/last-watch-fits)
+## `last-pswitch`
+This [tool](https://github.com/blumzi/LAST_tools/blob/main/bin/last-pswitch) talks to the remotely controlled power switches, of which we have two per LAST mount.
+
+This is the help message:
+```bash
+ocs@last0:~$ last-pswitch --help
+```
+You get:
+```
+    The LAST project uses specific (6-socket) IP power switches, with specific devices
+     plugged into pre-defined sockets, reflected in the sockets' names.
+
+    Usage:
+        last-pswitch <switch-name> [<socket-name> ...]
+            - Gets the values of the named socket(s) (default: all sockets)
+
+        last-pswitch <switch-name> [<socket-name> ...] on|off|toggle
+            - Turns ON, turns OFF or toggles the specified socket(s)
+
+    Notes:
+        - Power switches may be addressed either by their hostname or ip-address.
+        - Valid <switch-name>s: pswitch02w, 02w, 2w, 11e, 05W, etc.
+        - To get a list of the socket names on a specific switch use:
+
+            $ last-pswitch <switch-name> [show]
+```
+
+`last-pswitch` can _read_, _set_ or _toggle_ the state of specific sockets on any given power switch.  When showing the current state, `last-pswitch` gets the socket labels (if any were defined using the switch's web interface).
+
+To get the current status of pswitch08w:
+```bash
+ocs@last0:~$ last-pswitch 08w
+```
+Output:
+```
+socket1=on      # Out0
+socket2=off     # light
+socket3=on      # last08w
+socket4=on      # last08e
+socket5=off     # cam SW
+socket6=off     # cam NW
+```
+
+To toggle the power to socket6 of pswitch08w (cam NW):
+```bash
+ocs@last0:~$ last-pswitch 08w socket6 toggle
+```
+
+To turn off the power to the computer on socket4 (last08e):
+```bash
+ocs@last0:~$ last-pswitch 08w socket4 off
+```
+
+## `last-watch-fits`
+[This](https://github.com/blumzi/LAST_tools/blob/main/bin/last-watch-fits) is work-in-progress.  It is meant to aleviate the burden of showing the captured images from the LAST pipeline.  It will watch for newly taken images (using the inotify mechanism) and display them using _ds9_.
