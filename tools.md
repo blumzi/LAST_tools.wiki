@@ -14,8 +14,8 @@ last-fetch-from-github  last-lights  last-matlab  last-pswitch  last-tool  last-
 
 Let's talk about them one-by-one!
 
-## The github fetcher [(source)](https://github.com/blumzi/LAST_tools/blob/main/bin/last-fetch-from-github)
-This is a stand-alone tool, i.e. it has it's own help, you're welcome to try it :-)
+## `last-fetch-from-github` 
+This is a stand-alone [tool](https://github.com/blumzi/LAST_tools/blob/main/bin/last-fetch-from-github), i.e. it has it's own help, you're welcome to try it :-)
 ```bash
 ocs@last0:~$ last-fetch-from-github -h
 ```
@@ -67,7 +67,83 @@ Why is it a separate tool?
 
 The tool uses the [github-repos](https://github.com/blumzi/LAST_tools/blob/main/files/github-repos) and [github-tokens](https://github.com/blumzi/LAST_tools/blob/main/files/you-wish-dont-you) files.
 
-## The light bringer [(source)](https://github.com/blumzi/LAST_tools/blob/main/bin/last-lights)
-## Our very own MATLAB wrapper [(source)](https://github.com/blumzi/LAST_tools/blob/main/bin/last-matlab)
+## `last-lights`
+At the Neot Smadar observatory we currently have three lights which can be turned on/off via the power-switches. This [tool](https://github.com/blumzi/LAST_tools/blob/main/bin/last-lights) can either show the current status or turn the lights ON/OFF.  This is the help:
+```bash
+ocs@last0:~$ last-lights -h
+```
+Output:
+```
+    At the LAST observatory (Neot Smadar) we have some lights controlled by 
+     remote controlled power switches.
+
+    This tool controls the power switches and lets the user:
+     - Get the status of the sockets where the lights are connected
+     - Turn ON/OFF the lights, either all at once or just the specified list.
+
+    Usage:
+        last-lights <power-switch-name>
+            - Gets the current status of the light hooked to the specified power-switch
+
+        last-lights on|off|toggle [[<power-switch-name>] ... ]
+            - Turn ON, OFF or TOGGLE either ALL the lights (when no power-swithces are specified)
+               or just on the power-switches specified as arguments.
+
+    Notes:
+        - Power switches may be addressed either by their hostname or ip-address.
+        - Valid <switch-name>s: pswitch02w, 02w, 2w, 11e, 05W, etc.
+```
+
+So, to see the status of all the lights, use:
+```bash
+ocs@last0:~$ last-lights
+```
+You get something like this:
+```
+pswitch08w socket2=off # light
+pswitch02e socket6=off # LightMid
+pswitch02w socket1=off # projecto
+```
+
+To turn ON the lights on pswitch02e:
+```bash
+ocs@last0:~$ last-lights on 02e
+```
+To turn all lights off:
+```bash
+ocs@last0:~$ last-lights off
+```
+To toggle the lights on pswitch02e and pswitch08w:
+```bash
+ocs@last0:~$ last-lights toggle 02e 08w
+```
+
+## `last-matlab`
+This [tool](https://github.com/blumzi/LAST_tools/blob/main/bin/last-matlab) is a wrapper around the regular `matlab` application.  It currently only slightly alters the environment before running `matlab`.  In the future we may want to tweak `matlab`'s arguments as well.
+
+The help message shows the difference between the original and the altered environments, like so:
+```bash
+ocs@last0:~$ last-matlab --help
+```
+Output:
+```
+        
+    Runs matlab (in the current directory) with some OCS-specific environment settings.
+
+        10,11c10,11
+        < LANG=en_IL
+        < https_proxy=http://bcproxy.weizmann.ac.il:8080
+        ---
+        > LANG=en_US
+        > https_proxy=
+        21c21
+        < http_proxy=http://bcproxy.weizmann.ac.il:8080
+        ---
+        > http_proxy=
+
+    Usage:
+
+        last-matlab [[arg] ...]
+```
 ## The power switch ruler [(source)](https://github.com/blumzi/LAST_tools/blob/main/bin/last-pswitch)
 ## Just bring on those `FITS` [(source)](https://github.com/blumzi/LAST_tools/blob/main/bin/last-watch-fits)
