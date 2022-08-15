@@ -3,7 +3,7 @@ Well, `last-tool` takes care of a lot of things, it would make a huge script if 
 
 It's also a reasonable development strategy for adding things further down the road.
 
-# What does a section do?
+# What does a _section_ do?
 Each and every section:
 * Is registered with `last-tool` while providing a set of pre-requisites (optional)
 * Can (optionally) provide a helper method that shows section-specific help (e.g. `last_software_helper`)
@@ -25,6 +25,9 @@ These are the (currently) registered _sections_, in alphabetical order
 ## Bios
 ## Catalogs
 Installs or maintains the Astronomical catalogs needed by LAST.
+### Requires
+* [filesystems](#filesystems)
+* [network](#network)
 ### Policy
 Make sure the Astronomical catalogs needed by LAST are installed locally on each-and-every machine.  They need to be installed locally for performance considerations
 ### Details
@@ -47,6 +50,8 @@ The _check_ method uses an `rsync` dry-run to check if files need to be copied t
 ## Profile
 ## Ssh
 ## Time
+### Requires
+* [network](#network)
 Ensures the time is synchronized on all the LAST machines.
 # Policy
 Sometime ago we thought of using an on-site GPS-based time server from SiTech, but that didn't happen.
@@ -74,4 +79,12 @@ ocs@last03e:~$ sudo last-tool -n enforce time
 and then check again.
 
 ## Ubuntu-packages
+### Requires
+* [apt](#apt)
+### Policy
+Makes sure **_ALL_** the Ubuntu packages needed for an operational LAST installation are installed
+### Configuration file
+[ubuntu-packages]()
+### Details
+This _section_ uses `apt` to check or install the packages listed in the configuration files
 ## User
