@@ -116,3 +116,60 @@ Unpacking last-tool (1.0) ...
 Setting up last-tool (1.0) ...
 
 ```
+
+You can now check that the latest version is installed on all LAST machines with:
+```bash
+~ocs/bin/asroot --cmd "last-tool --version"
+```
+
+Output:
+```bash
+asroot: last0
+Git-repo:      https://github.com/blumzi/LAST_tools
+Git-branch:    main
+Git-commit:    https://github.com/blumzi/LAST_tools/commits/99c5652
+Build-time:    Mon 15 Aug 2022 12:34:21 UTC
+Build-machine: last0
+
+asroot: last01e
+Git-repo:      https://github.com/blumzi/LAST_tools
+Git-branch:    main
+Git-commit:    https://github.com/blumzi/LAST_tools/commits/99c5652
+Build-time:    Mon 15 Aug 2022 12:34:21 UTC
+Build-machine: last0
+
+asroot: last01w
+Git-repo:      https://github.com/blumzi/LAST_tools
+Git-branch:    main
+Git-commit:    https://github.com/blumzi/LAST_tools/commits/99c5652
+Build-time:    Wed 10 Aug 2022 14:08:43 UTC
+Build-machine: last0
+
+asroot: last02e
+Git-repo:      https://github.com/blumzi/LAST_tools
+Git-branch:    main
+Git-commit:    https://github.com/blumzi/LAST_tools/commits/99c5652
+Build-time:    Wed 10 Aug 2022 14:08:43 UTC
+Build-machine: last0
+
+asroot: last02w
+Git-repo:      https://github.com/blumzi/LAST_tools
+Git-branch:    main
+Git-commit:    https://github.com/blumzi/LAST_tools/commits/99c5652
+Build-time:    Mon 15 Aug 2022 12:34:21 UTC
+Build-machine: last0
+
+asroot: last08e
+Git-repo:      https://github.com/blumzi/LAST_tools
+Git-branch:    main
+Git-commit:    https://github.com/blumzi/LAST_tools/commits/99c5652
+Build-time:    Wed 10 Aug 2022 14:08:43 UTC
+Build-machine: last0
+
+asroot: last08w
+Git-repo:      https://github.com/blumzi/LAST_tools
+Git-branch:    main
+Git-commit:    https://github.com/blumzi/LAST_tools/commits/99c5652
+Build-time:    Wed 10 Aug 2022 14:08:43 UTC
+Build-machine: last0
+```
