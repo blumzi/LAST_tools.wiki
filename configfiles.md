@@ -87,4 +87,4 @@ The file needs to be updated whenever:
 The changes are picked up by the following runs of `last-tool enforce last-software`.
 
 ## The `git-tokens` file
-Is a well kept secret on a need-to-know basis.
+Is a well kept secret, available on a need-to-know basis, and you don't need to know.  Shuffle off!
