@@ -5,7 +5,7 @@ It's also a reasonable development strategy for adding things further down the r
 
 # What does a _section_ do?
 Each and every section:
-* Is registered with `last-tool` while providing a set of pre-requisites (optional)
+* Is registered with `last-tool` while providing a set of pre-requisite _sections_ (optional)
 * Can (optionally) provide a helper method that shows section-specific help (e.g. `last_software_helper`)
 * Can (optionally) provide an arg_parser method that parses section-specific command line arguments (e.g. `last_software_arg_parser`)
 * Must provide and policy shower method (e.g. `last_software_policy`)
