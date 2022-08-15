@@ -80,19 +80,46 @@ Output:
 
 ```
 
-### Get a list of repositories
+### Scenarios
+Here are some possible scenarios for useng this section
+
+#### Get a list of repositories
 ```bash
 sudo last-tool --nodeps check last-software --list
 ```
+Output:
+```bash
+[SECT] Last-software
+
+ Repository                               URL                                                                    Flags
+ ==========                               ===                                                                    =====
+ AstroPack                                https://github.com/EranOfek/AstroPack.git                              branch:dev1
+ LAST/LAST_iOptronCEM120                  https://github.com/EastEriq/LAST_iOptronCEM120.git                     branch:mastrolindo
+ LAST/LAST_tinycontrolIPpowerSocket       https://github.com/EastEriq/LAST_tinycontrolIPpowerSocket.git          branch:master
+ LAST/LAST_ZWOASICamera                   https://github.com/EastEriq/LAST_ZWOASICamera.git                      branch:mastrolindo
+ LAST/LAST_CelestronFocusMotor            https://github.com/EastEriq/LAST_CelestronFocusMotor.git               branch:mastrolindo
+ LAST/LAST_USBserial                      https://github.com/EastEriq/LAST_USBserial.git                         branch:master
+ LAST/LAST_QHYccd                         https://github.com/EastEriq/LAST_QHYccd.git                            branch:mastrolindo
+ LAST/LAST_XerxesMount                    https://github.com/EastEriq/LAST_XerxesMount.git                       branch:mastrolindo
+ LAST/LAST_OCS                            https://github.com/PolishookDavid/LAST_OCS.git                         branch:mastrolindo
+ LAST/LAST_Messaging                      https://github.com/EastEriq/LAST_Messaging.git                         branch:main
+ LAST/LAST_EnvironmentArduinoSensors      https://github.com/EastEriq/LAST_EnvironmentArduinoSensors.git         branch:master
+ LAST/LAST_MountArduinoSensors            https://github.com/EastEriq/LAST_MountArduinoSensors.git               branch:master
+ LAST/LAST_AtikCamera                     https://github.com/EastEriq/LAST_AtikCamera.git                        branch:main
+ LAST/LAST_config                         https://github.com/EranOfek/LAST_config.git                            branch:mastrolindo
+ LAST/LAST_Handle                         https://github.com/EastEriq/LAST_Handle.git                            branch:mastrolindo
+ LAST/LAST_EnclosureControl               https://github.com/EastEriq/LAST_EnclosureControl                      branch:main
+ LAST/LAST_tools                          https://github.com/blumzi/LAST_tools                                   branch:main
+```
 _Note_: The first column is the name of the repository.  It can be used to specify one or more repositories.
 
-### Wipe out **ALL** local changes and fetch the current version
+#### Wipe out **ALL** local changes and fetch the current version
 ```bash
 sudo last-tool --nodeps enforce last-software --reclone
 ```
 This will first remove **ALL** the directories in `~ocs/LAST` and then clone **ALL** the repositories listed in the configuration file.
 
-### Re-clone only the AstroPack
+#### Re-clone only the AstroPack
 ```bash
 sudo last-tool --nodeps enforce last-software --reclone --repo AstroPack
 ```
@@ -100,6 +127,20 @@ This will:
 * remove the contents of `~ocs/LAST/AstroPack`
 * clone `https://github.com/EranOfek/AstroPack.git` into `~ocs/LAST/AstroPack`
 * check out the `dev1` branch
+
+#### Update the AstroPack
+This will `git pull` the AstroPack repository, trying to bring the local repository to the same level as the one at github.
+
+Run:
+```bash
+sudo last-tool --nodeps enforce last-software --repo AstroPack
+```
+_NOTE_:  This may fail in some cases:
+* When there are uncommited changes in the local AstroPack repository.  Consult the developer (we all know who that is).  If the local changes are not important, run the same command again while adding the `--reclone` command line argument.
+* The local AstroPack repository contains commits that cannot be automatically merged with the contents at github.  Again, talk to the developer and possibly use `--reclone`.
+
+_NOTE_: This may succeed but you still may be in trouble when:
+* There are local commits which can be automatically merged with the github contents.  This may seem OK but consider doing the same as in the previous cases.
 
 ## Matlab
 
