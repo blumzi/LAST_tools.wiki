@@ -18,7 +18,7 @@ The changes may be made on any LAST machine, but `last0` has a few more tricks u
 In `~ocs/matlab/LAST/LAST_tool`:
 * Run:
 ```bash
-ocs@last0:~/matlab/LAST/LAST_tools$ make
+make
 ```
 You get:
 ```
