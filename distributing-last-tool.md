@@ -16,7 +16,8 @@ The changes may be made on any LAST machine, but `last0` has a few more tricks u
 ## Building the deliverable Debian package
 
 In `~ocs/matlab/LAST/LAST_tool`:
-* Run:
+
+Run:
 ```bash
 make
 ```
