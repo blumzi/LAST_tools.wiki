@@ -47,5 +47,31 @@ The _check_ method uses an `rsync` dry-run to check if files need to be copied t
 ## Profile
 ## Ssh
 ## Time
+Ensures the time is synchronized on all the LAST machines.
+# Policy
+Sometime ago we thought of using an on-site GPS-based time server from SiTech, but that didn't happen.
+
+We synchronize with the Weizmann NTP server (ntp.weizmann.ac.il).
+# Details
+To check the status, use:
+```bash
+ocs@last03e:~$ sudo last-tool -n check time
+```
+You get:
+```
+[SECT] Time
+[ OK ] NTP server(s) (sitechntp,ntp.weizmann.ac.il) are properly configured in "/etc/systemd/timesyncd.conf".
+[ OK ] The systemd-timesyncd service is running
+[ OK ] NTP is synchronized
+[ OK ] The timezone is UTC
+```
+Don't worry about `sitechntp`, it is ignored by the NTP client.  The important thing is to get **OK** on all lines, specially the _NTP is synchronized_ one.
+
+If anything is not **OK**, try:
+```bash
+ocs@last03e:~$ sudo last-tool -n enforce time
+```
+and then check again.
+
 ## Ubuntu-packages
 ## User
