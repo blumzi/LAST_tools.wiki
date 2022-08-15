@@ -1,6 +1,8 @@
 # The allmighty configuration files
 As any other respectable subsystem, `last-tool` has some files that configure its _sections_.  The files are delivered by the `last-tool` Debian package into the `/usr/local/share/last-tool/files` directory.  Most `last-tool` sections use one specific file, some use a few.
 
+Whenever any of the files is changed the `last-tool` Debian package needs to be made, copied to the LAST machines and updated.
+
 ## The `MACmap` file
 The LAST machines (and power switches) have one single Ethernet interface each.  This allows a one-to-one relationship between the actual machine and its Ethernet MAC address. From this relationship we can uniquely derive:
 * The machine's host name and optional list of aliases (`last-tool enforce hostname`)
