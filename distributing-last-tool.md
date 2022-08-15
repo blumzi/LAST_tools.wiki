@@ -67,13 +67,13 @@ for host in $(last-hosts); do timeout 2 scp last-tool-1.0.0.deb ${host}:/tmp; do
 ```
 Output:
 ```bash
-last-tool-1.0.0.deb                                                                      100%  151KB 132.3MB/s   00:00    
-last-tool-1.0.0.deb                                                                      100%  151KB  55.7MB/s   00:00    
-last-tool-1.0.0.deb                                                                      100%  151KB  59.3MB/s   00:00    
-last-tool-1.0.0.deb                                                                      100%  151KB  10.6MB/s   00:00    
-last-tool-1.0.0.deb                                                                      100%  151KB  59.5MB/s   00:00    
-last-tool-1.0.0.deb                                                                      100%  151KB  55.8MB/s   00:00    
-last-tool-1.0.0.deb                                                                      100%  151KB  55.4MB/s   00:00
+last-tool-1.0.0.deb                              100%  151KB 132.3MB/s   00:00    
+last-tool-1.0.0.deb                              100%  151KB  55.7MB/s   00:00    
+last-tool-1.0.0.deb                              100%  151KB  59.3MB/s   00:00    
+last-tool-1.0.0.deb                              100%  151KB  10.6MB/s   00:00    
+last-tool-1.0.0.deb                              100%  151KB  59.5MB/s   00:00    
+last-tool-1.0.0.deb                              100%  151KB  55.8MB/s   00:00    
+last-tool-1.0.0.deb                              100%  151KB  55.4MB/s   00:00
 ```
 This will copy the Debian package `last-tool-1.0.0.deb` to all the LAST machines that are currently alive.
 
