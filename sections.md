@@ -84,7 +84,7 @@ and then check again.
 ### Policy
 Makes sure **_ALL_** the Ubuntu packages needed for an operational LAST installation are installed
 ### Configuration file
-[ubuntu-packages](https://github.com/blumzi/LAST_tools/blob/main/sections#ubuntu-packages)
+[ubuntu-packages](https://github.com/blumzi/LAST_tools/blob/main/configfiles#ubuntu-packages)
 ### Details
 This _section_ uses `apt` to check or install the packages listed in the configuration files
 ## User
