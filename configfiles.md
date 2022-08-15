@@ -3,7 +3,7 @@ As any other respectable subsystem, `last-tool` has some files that configure it
 
 Whenever any of the files is changed the `last-tool` Debian package needs to be made, copied to the LAST machines and updated.
 
-## The `MACmap` file
+## `MACmap`
 The LAST machines (and power switches) have one single Ethernet interface each.  This allows a one-to-one relationship between the actual machine and its Ethernet MAC address. From this relationship we can uniquely derive:
 * The machine's host name and optional list of aliases (`last-tool enforce hostname`)
 * The machine's IP address for its single network interface (`last-tool enforce network`)
@@ -39,7 +39,7 @@ a5:b5:c5:d5:e5:f5	10.x1.y1.101	roofcontrol roof
 * We add LAST machines at odd times, basically as we add mounts.  Each time a machine is added the MACmap **MUST** be updated and diseminated to all the existing machines (i.e. the last-tool Debian package **MUST** be re-made and updated on all the LAST machines
 * The MAC addresses **MUST** be exact, otherwise lots of **^%$%&%$** happens.
 
-## The `git-repos` file
+## `git-repos`
 This file is used by `last-tool enforce last-software`.  It looks like this:
 ```
 #
@@ -88,5 +88,5 @@ The file needs to be updated whenever:
 
 The changes are picked up by the following runs of `last-tool enforce last-software`.
 
-## The `git-tokens` file
+## `git-tokens`
 Is a well kept secret, available on a need-to-know basis, and you don't need to know.  Shuffle off!
