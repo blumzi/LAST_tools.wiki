@@ -5,12 +5,12 @@ It's also a reasonable development strategy for adding things further down the r
 
 # What does a _section_ do?
 Each and every section:
-* Is registered with `last-tool` while providing a set of pre-requisite _sections_ (optional)
-* Can (optionally) provide a helper method that shows section-specific help (e.g. [last_software_helper](https://github.com/blumzi/LAST_tools/blob/99c56521b1385ae364ce9e329028057633eb4115/sections/last-software.sh#L20))
-* Can (optionally) provide an arg_parser method that parses section-specific command line arguments (e.g. [last_software_arg_parser](https://github.com/blumzi/LAST_tools/blob/99c56521b1385ae364ce9e329028057633eb4115/sections/last-software.sh#L39))
-* Must provide and policy shower method (e.g. [last_software_policy](https://github.com/blumzi/LAST_tools/blob/99c56521b1385ae364ce9e329028057633eb4115/sections/last-software.sh#L222))
-* Must provide a policy checker method (e.g. [last_software_check](https://github.com/blumzi/LAST_tools/blob/99c56521b1385ae364ce9e329028057633eb4115/sections/last-software.sh#L173)).  This function returns the number of errors it found.
-* Must provide a policy enforcer method (e.g. [last_software_enforce](https://github.com/blumzi/LAST_tools/blob/99c56521b1385ae364ce9e329028057633eb4115/sections/last-software.sh#L75))
+* Registers itself with `last-tool` while (optinally) providing a set of pre-requisites (see [example](https://github.com/blumzi/LAST_tools/blob/99c56521b1385ae364ce9e329028057633eb4115/sections/last-software.sh#L7))
+* Can (optionally) provide a _helper_ method that shows section-specific help (e.g. [last_software_helper](https://github.com/blumzi/LAST_tools/blob/99c56521b1385ae364ce9e329028057633eb4115/sections/last-software.sh#L20))
+* Can (optionally) provide an _arg_parser_ method that parses section-specific command line arguments (e.g. [last_software_arg_parser](https://github.com/blumzi/LAST_tools/blob/99c56521b1385ae364ce9e329028057633eb4115/sections/last-software.sh#L39))
+* Must provide and _policy-shower_ method (e.g. [last_software_policy](https://github.com/blumzi/LAST_tools/blob/99c56521b1385ae364ce9e329028057633eb4115/sections/last-software.sh#L222))
+* Must provide a _policy-checker_ method (e.g. [last_software_check](https://github.com/blumzi/LAST_tools/blob/99c56521b1385ae364ce9e329028057633eb4115/sections/last-software.sh#L173)).  This function returns the number of errors it found.
+* Must provide a _policy-enforcer_ method (e.g. [last_software_enforce](https://github.com/blumzi/LAST_tools/blob/99c56521b1385ae364ce9e329028057633eb4115/sections/last-software.sh#L75))
 
 # How and when are section methods executed?
 When running `last-tool` one needs to supply a _running-mode_ argument, either _policy_, _check_ or _enforce_.  This is what selects which methods will run.  If one just asked for help (with `-h` or `--help`) only the helper method will run.
