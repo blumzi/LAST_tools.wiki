@@ -90,3 +90,8 @@ The changes are picked up by the following runs of `last-tool enforce last-softw
 
 ## `git-tokens`
 Is a well kept secret, available on a need-to-know basis, and you don't need to know.  Shuffle off!
+
+## ubuntu-packages
+A list of all the Ubuntu 20.04 packages needed by an operational LAST installation.  Blank lines and comments are ignored.
+
+The current contents can be seen [here]().
