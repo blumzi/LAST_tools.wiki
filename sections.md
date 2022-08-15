@@ -135,6 +135,22 @@ Run:
 ```bash
 sudo last-tool --nodeps enforce last-software --repo AstroPack
 ```
+A successful run will output something like:
+```bash
+[SECT] Last-software
+[INFO] Fetching the LAST software from github ...
+[INFO] Pulling from https://github.com/EranOfek/AstroPack.git into "/home/ocs/matlab/AstroPack" ...
+remote: Enumerating objects: 162, done.
+remote: Counting objects: 100% (102/102), done.
+remote: Compressing objects: 100% (23/23), done.
+remote: Total 162 (delta 82), reused 95 (delta 78), pack-reused 60
+Receiving objects: 100% (162/162), 42.90 KiB | 578.00 KiB/s, done.
+Resolving deltas: 100% (107/107), completed with 46 local objects.
+From https://github.com/EranOfek/AstroPack
+   48d6430e..17ff26b7  dev1          -> origin/dev1
+ * [new branch]        chen_planner1 -> origin/chen_planner1
+[ OK ] Pulled from "https://github.com/EranOfek/AstroPack.git" into "/home/ocs/matlab/AstroPack".
+```
 _NOTE_:  This may fail in some cases:
 * When there are uncommited changes in the local AstroPack repository.  Consult the developer (we all know who that is).  If the local changes are not important, run the same command again while adding the `--reclone` command line argument.
 * The local AstroPack repository contains commits that cannot be automatically merged with the contents at github.  Again, talk to the developer and possibly use `--reclone`.
