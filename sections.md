@@ -81,7 +81,7 @@ Output:
 ```
 
 ### Scenarios
-Here are some possible scenarios for useng this section
+Here are some possible scenarios for using this section
 
 #### Get a list of repositories
 ```bash
