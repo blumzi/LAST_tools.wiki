@@ -7,7 +7,7 @@ It's also a reasonable development strategy for adding things further down the r
 Each and every section:
 * Registers itself with `last-tool` while (optinally) providing a set of pre-requisites (see [example](https://github.com/blumzi/LAST_tools/blob/99c56521b1385ae364ce9e329028057633eb4115/sections/last-software.sh#L7))
 * Can (optionally) provide a _helper_ method that shows section-specific help (e.g. [last_software_helper](https://github.com/blumzi/LAST_tools/blob/99c56521b1385ae364ce9e329028057633eb4115/sections/last-software.sh#L20))
-* Can (optionally) provide an _arg_parser_ method that parses section-specific command line arguments (e.g. [last_software_arg_parser](https://github.com/blumzi/LAST_tools/blob/99c56521b1385ae364ce9e329028057633eb4115/sections/last-software.sh#L39))
+* Can (optionally) provide an _arg_parser_ method that parses section-specific command-line arguments (e.g. [last_software_arg_parser](https://github.com/blumzi/LAST_tools/blob/99c56521b1385ae364ce9e329028057633eb4115/sections/last-software.sh#L39))
 * Must provide and _policy-shower_ method (e.g. [last_software_policy](https://github.com/blumzi/LAST_tools/blob/99c56521b1385ae364ce9e329028057633eb4115/sections/last-software.sh#L222))
 * Must provide a _policy-checker_ method (e.g. [last_software_check](https://github.com/blumzi/LAST_tools/blob/99c56521b1385ae364ce9e329028057633eb4115/sections/last-software.sh#L173)).  This function returns the number of errors it found.
 * Must provide a _policy-enforcer_ method (e.g. [last_software_enforce](https://github.com/blumzi/LAST_tools/blob/99c56521b1385ae364ce9e329028057633eb4115/sections/last-software.sh#L75))
@@ -122,7 +122,7 @@ Manages the software developed by the **_LAST_** software team.
 ### Details
 Each and every **_LAST_** machine is actually a development machine.  This means that on every machine `last-tool` maintains the `git` development repositories.
 
-This _section_ can parse its own specific command line arguments, as reflected by the following help message:
+This _section_ can parse its own specific command-line arguments, as reflected by the following help message:
 ```bash
 last-tool --help enforce last-software
 ```
@@ -204,7 +204,7 @@ From https://github.com/EranOfek/AstroPack
 [ OK ] Pulled from "https://github.com/EranOfek/AstroPack.git" into "/home/ocs/matlab/AstroPack".
 ```
 _NOTE_:  This may fail in some cases:
-* When there are uncommited changes in the local AstroPack repository.  Consult the developer (we all know who that is).  If the local changes are not important, run the same command again while adding the `--reclone` command line argument.
+* When there are uncommited changes in the local AstroPack repository.  Consult the developer (we all know who that is).  If the local changes are not important, run the same command again while adding the `--reclone` command-line argument.
 * The local AstroPack repository contains commits that cannot be automatically merged with the contents at github.  Again, talk to the developer and possibly use `--reclone`.
 
 _NOTE_: This may succeed but you still may be in trouble when:
@@ -243,14 +243,21 @@ Makes ssh work as expected on a **_LAST_** machine.
 * [hostname](#hostname)
 * [ubuntu-packages](#ubuntu-packages) (because the ssh-server is not installed by default)
 
+### Policy
+We nees `ssh` to
+* Work password-less between machines (specifically, the OCS messenger won't work otherwise).
+* Not ask any questions (like for unknown hosts)
+
 ### Details
-There are two aspects:
+There are a few aspects:
 #### Client-side configuration
 We configure the client (in `etc/ssh/ssh_config`) to give up connections if the server does not reply within one minute (4 attempts at 15 seconds intervals).  
 
 _NOTE_: Scripts that don't want to wait one minute if the other side is dead may want to use the `timeout` tool
 #### Keys
-When using `last-tool enforce ssh` the pre-defined SSH public keys are installed on the machine and added to the `authorized-keys` file.  This ensures password-less access between the **_LAST_** machines.
+When using `last-tool enforce ssh`
+* The pre-defined SSH public keys are installed on the machine and added to the `authorized-keys` file.  This ensures password-less access between the **_LAST_** machines.
+* We use `ssh-keyscan` to update the `known-hosts` file
 
 ## Time
 Ensures the time is synchronized on all the **_LAST_** machines.
