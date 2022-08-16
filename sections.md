@@ -66,12 +66,12 @@ Output:
 The warning is just a reminder of our wish to be able to set the BIOS to auto-boot when the power comes ON.  Unfortunately, we have not found a way to make it work( yet?).  It needs to be done manually.
 
 ## Catalogs
-Installs or maintains the Astronomical catalogs needed by LAST.
+Installs or maintains the Astronomical catalogs needed by **_LAST_**.
 ### Required sections
 * [filesystems](#filesystems)
 * [network](#network)
 ### Policy
-Make sure the Astronomical catalogs needed by LAST are _installed_ locally and kept _up-to-date_ on each-and-every machine.  They need to be installed locally for performance considerations.
+Make sure the Astronomical catalogs needed by **_LAST_** are _installed_ locally and kept _up-to-date_ on each-and-every machine.  They need to be installed locally for performance considerations.
 ### Details
 The _GAIA_ and _MergedCAT_ catalogs are huge (half a TB).  Copying them is time consuming, so the source lookup sequence is:
 * A locally mounted LAST-CONTAINER (can be a removable disk)
@@ -105,12 +105,14 @@ The file is generated every time we use `last-tool enforce hostname`.  It will c
 * Entries for all the lines in the MACmap file for the `10.23` network(s)
 
 When we use `last-tool check hostname` it will:
-* Check the current machine's name is last<mount#><side>, where <mount#> is a zero padded number in [1..12] and <side> is either 'e' or 'w'
+* Check the current machine's name is `last<mount#><side>`, where
+  * `<mount#>` is a zero padded number in [1..12]
+  * `<side>` is either 'e' or 'w'
 * Check there are `/etc/hosts` entries for all the expected **_LAST_** machines
 * The current machine's hostname is an alias of `localhost`
 
 ## Last-software
-Manages the software developed by the LAST software team.
+Manages the software developed by the **_LAST_** software team.
 ### Required sections
 * [user](#user)
 * [ubuntu-packages](#ubuntu-packages)
@@ -118,7 +120,7 @@ Manages the software developed by the LAST software team.
 * [github-repos](https://github.com/blumzi/LAST_tools/wiki/configfiles#github-repos)
 * [github-tokens](https://github.com/blumzi/LAST_tools/wiki/configfiles#github-tokens)
 ### Details
-Each and every LAST machine is actually a development machine.  This means that on every machine `last-tool` maintains the `git` development repositories.
+Each and every **_LAST_** machine is actually a development machine.  This means that on every machine `last-tool` maintains the `git` development repositories.
 
 This _section_ can parse its own specific command line arguments, as reflected by the following help message:
 ```bash
@@ -234,11 +236,26 @@ This will:
 ## Profile
 
 ## Ssh
+Makes ssh work as expected on a **_LAST_** machine.
+
+### Required sections
+* [user](#user)
+* [hostname](#hostname)
+* [ubuntu-packages](#ubuntu-packages) (because the ssh-server is not installed by default)
+
+### Details
+There are two aspects:
+#### Client-side configuration
+We configure the client (in `etc/ssh/ssh_config`) to give up connections if the server does not reply within one minute (4 attempts at 15 seconds intervals).  
+
+_NOTE_: Scripts that don't want to wait one minute if the other side is dead may want to use the `timeout` tool
+#### Keys
+When using `last-tool enforce ssh` the pre-defined SSH public keys are installed on the machine and added to the `authorized-keys` file.  This ensures password-less access between the **_LAST_** machines.
 
 ## Time
+Ensures the time is synchronized on all the **_LAST_** machines.
 ### Required sections
 * [network](#network)
-Ensures the time is synchronized on all the LAST machines.
 # Policy
 Sometime ago we thought of using an on-site GPS-based time server from SiTech, but that didn't happen.
 
@@ -268,9 +285,12 @@ and then check again.
 ### Required sections
 * [apt](#apt)
 ### Policy
-Makes sure **_ALL_** the Ubuntu packages needed for an operational LAST installation are installed
+Makes sure **_ALL_** the Ubuntu packages needed for an operational **_LAST_** installation are installed
 ### Configuration file
 [ubuntu-packages](https://github.com/blumzi/LAST_tools/wiki/configfiles#ubuntu-packages)
 ### Details
-This _section_ uses `apt` to check or install the packages listed in the configuration files
+This _section_ uses `apt` to check or install the packages listed in the configuration files.
+
+The packages are installed _one-by-one_ in order to isolate failures.  If they we installed _all-at-once_ we would have an _all-or-nothing_ situation, failing to install one of them would fail the whole transaction.
+
 ## User
