@@ -52,10 +52,12 @@ make[1]: Leaving directory '/home/ocs/matlab/LAST/LAST_tools'
 
 ### _NOTE_
 When this page was writen the list of LAST hosts was:
+
+Command:
 ```bash
 last-hosts
 ```
-Output
+Output:
 ```bash
 last0 last01e last01w last02e last02w last08e last08w 10.23.3.12 10.23.3.13
 ```
@@ -87,7 +89,7 @@ This will loop over all the machines that are currently alive (respond to ssh) a
 * First remove the currently installed `last-tool` package
 * Then install the package that was just copied to `/tmp`
 
-You can specify a subset of machines (e.g. `last01e` and `last02w`), with
+You can specify a subset of machines (e.g. `last01e` and `last02w`), with:
 ```bash
 ~ocs/bin/asroot --host last01e --host last02w --cmd "dpkg --remove last-tool; dpkg --install /tmp/last-tool-1.0.0.deb"
 ```
@@ -123,7 +125,7 @@ You can now check that the latest version is installed on all LAST machines with
 ~ocs/bin/asroot --cmd "last-tool --version"
 ```
 
-Output:
+Output (yes, I know not all are the same, THIS IS FOR ILLUSTRATION ONLY !!!):
 ```bash
 asroot: last0
 Git-repo:      https://github.com/blumzi/LAST_tools
