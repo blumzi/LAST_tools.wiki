@@ -20,5 +20,6 @@
 * [Bundled tools](https://github.com/blumzi/LAST_tools/wiki/tools)
   * [last-lights](tools#last-lights)
   * [last-matlab](tools#last-matlab) 
-  * [last-pipeline](tools#last-pipeline)
   * [last-pswitch](tools#last-pswitch)
+* [Services](services)  
+  * [last-pipeline](services#last-pipeline)
