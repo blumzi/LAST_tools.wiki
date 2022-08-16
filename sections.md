@@ -232,6 +232,7 @@ This will:
 ## Network
 
 ## Postgres
+We use the postgres DBMS (DataBase Management System) to store **_LAST_** stuff.  It is installed runs only on `last0`.  Any of the other **_LAST_** machines that wants to store/retrieve anything to/from the database can do this via the network interface.
 
 ## Profile
 
@@ -244,7 +245,7 @@ Makes ssh work as expected on a **_LAST_** machine.
 * [ubuntu-packages](#ubuntu-packages) (because the ssh-server is not installed by default)
 
 ### Policy
-We nees `ssh` to
+We need `ssh` to
 * Work password-less between machines (specifically, the OCS messenger won't work otherwise).
 * Not ask any questions (like for unknown hosts)
 
