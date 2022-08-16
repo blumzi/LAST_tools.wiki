@@ -5,7 +5,7 @@ It's also a reasonable development strategy for adding things further down the r
 
 # What does a _section_ do?
 Each and every section:
-* Registers itself with `last-tool` while (optinally) providing a set of pre-requisites (see [example](https://github.com/blumzi/LAST_tools/blob/99c56521b1385ae364ce9e329028057633eb4115/sections/last-software.sh#L7))
+* Registers itself with `last-tool` while (optionally) providing a set of pre-requisites (see [example](https://github.com/blumzi/LAST_tools/blob/99c56521b1385ae364ce9e329028057633eb4115/sections/last-software.sh#L7))
 * Can (optionally) provide a _helper_ method that shows section-specific help (e.g. [last_software_helper](https://github.com/blumzi/LAST_tools/blob/99c56521b1385ae364ce9e329028057633eb4115/sections/last-software.sh#L20))
 * Can (optionally) provide an _arg_parser_ method that parses section-specific command-line arguments (e.g. [last_software_arg_parser](https://github.com/blumzi/LAST_tools/blob/99c56521b1385ae364ce9e329028057633eb4115/sections/last-software.sh#L39))
 * Must provide and _policy-shower_ method (e.g. [last_software_policy](https://github.com/blumzi/LAST_tools/blob/99c56521b1385ae364ce9e329028057633eb4115/sections/last-software.sh#L222))
