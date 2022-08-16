@@ -18,6 +18,7 @@
   * [Ubuntu-packages](sections#ubuntu-packages)
   * [User](sections#user)
 * [Bundled tools](https://github.com/blumzi/LAST_tools/wiki/tools)
+  * [last-lights](one-tool-to-rule-them-all)
   * [last-lights](tools#last-lights)
   * [last-matlab](tools#last-matlab) 
   * [last-pswitch](tools#last-pswitch)
