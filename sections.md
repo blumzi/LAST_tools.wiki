@@ -25,7 +25,7 @@ These are the (currently) registered _sections_, in alphabetical order
 ## Bios
 ## Catalogs
 Installs or maintains the Astronomical catalogs needed by LAST.
-### Requires
+### Required sections
 * [filesystems](#filesystems)
 * [network](#network)
 ### Policy
@@ -47,7 +47,7 @@ The _check_ method uses an `rsync` dry-run to check if files need to be copied t
 
 ## Last-software
 Manages the software developed by the LAST software team.
-### Requires
+### Required sections
 * [user](#user)
 * [ubuntu-packages](#ubuntu-packages)
 ### Configuration files
@@ -113,20 +113,6 @@ Output:
 ```
 _Note_: The first column is the name of the repository.  It can be used to specify one or more repositories.
 
-#### Wipe out **ALL** local changes and fetch the current version
-```bash
-sudo last-tool --nodeps enforce last-software --reclone
-```
-This will first remove **ALL** the directories in `~ocs/LAST` and then clone **ALL** the repositories listed in the configuration file.
-
-#### Re-clone only the AstroPack
-```bash
-sudo last-tool --nodeps enforce last-software --reclone --repo AstroPack
-```
-This will:
-* remove the contents of `~ocs/LAST/AstroPack`
-* clone `https://github.com/EranOfek/AstroPack.git` into `~ocs/LAST/AstroPack`
-* check out the `dev1` branch
 
 #### Update the AstroPack
 This will `git pull` the AstroPack repository, trying to bring the local repository to the same level as the one at github.
@@ -157,6 +143,23 @@ _NOTE_:  This may fail in some cases:
 
 _NOTE_: This may succeed but you still may be in trouble when:
 * There are local commits which can be automatically merged with the github contents.  This may seem OK but consider doing the same as in the previous cases.
+#### Re-clone **ALL** the repositories
+```bash
+sudo last-tool --nodeps enforce last-software --reclone
+```
+This will (according to the configuration file):
+* Remove **ALL** the directories in `~ocs/LAST`
+* Clone **ALL** the repositories.
+* In each repository, checkout the specified branch or tag
+
+#### Re-clone only the AstroPack
+```bash
+sudo last-tool --nodeps enforce last-software --reclone --repo AstroPack
+```
+This will:
+* remove the contents of `~ocs/LAST/AstroPack`
+* clone `https://github.com/EranOfek/AstroPack.git` into `~ocs/LAST/AstroPack`
+* check out the `dev1` branch
 
 ## Matlab
 
@@ -169,7 +172,7 @@ _NOTE_: This may succeed but you still may be in trouble when:
 ## Ssh
 
 ## Time
-### Requires
+### Required sections
 * [network](#network)
 Ensures the time is synchronized on all the LAST machines.
 # Policy
@@ -198,7 +201,7 @@ ocs@last03e:~$ sudo last-tool -n enforce time
 and then check again.
 
 ## Ubuntu-packages
-### Requires
+### Required sections
 * [apt](#apt)
 ### Policy
 Makes sure **_ALL_** the Ubuntu packages needed for an operational LAST installation are installed
