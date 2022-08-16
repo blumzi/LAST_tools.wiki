@@ -118,7 +118,7 @@ To toggle the lights on pswitch02e and pswitch08w:
 ocs@last0:~$ last-lights toggle 02e 08w
 ```
 
-## `last-matlab`
+## last-matlab
 This [tool](https://github.com/blumzi/LAST_tools/blob/main/bin/last-matlab) is a wrapper around the regular `matlab` application.  It currently only slightly alters the environment before running `matlab`.  In the future we may want to tweak `matlab`'s arguments as well.
 
 The help message shows the difference between the original and the altered environments, like so:
