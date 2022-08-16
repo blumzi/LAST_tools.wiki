@@ -14,7 +14,7 @@ last-fetch-from-github  last-lights  last-matlab  last-pswitch  last-tool  last-
 
 Let's talk about them one-by-one!
 
-## `last-fetch-from-github` 
+## last-fetch-from-github
 This is a stand-alone [tool](https://github.com/blumzi/LAST_tools/blob/main/bin/last-fetch-from-github), i.e. it has it's own help, you're welcome to try it :-)
 ```bash
 ocs@last0:~$ last-fetch-from-github -h
@@ -67,7 +67,7 @@ Why is it a separate tool?
 
 The tool uses the [github-repos](https://github.com/blumzi/LAST_tools/blob/main/files/github-repos) and [github-tokens](https://github.com/blumzi/LAST_tools/blob/main/files/you-wish-dont-you) files.
 
-## `last-lights`
+## last-lights
 At the Neot Smadar observatory we currently have three lights which can be turned on/off via the power-switches. This [tool](https://github.com/blumzi/LAST_tools/blob/main/bin/last-lights) can either show the current status or turn the lights ON/OFF.  This is the help:
 ```bash
 ocs@last0:~$ last-lights -h
@@ -145,7 +145,7 @@ Output:
 
         last-matlab [[arg] ...]
 ```
-## `last-pswitch`
+## last-pswitch
 This [tool](https://github.com/blumzi/LAST_tools/blob/main/bin/last-pswitch) talks to the remotely controlled power switches, of which we have two per LAST mount.
 
 This is the help message:
@@ -198,5 +198,5 @@ To turn off the power to the computer on socket4 (last08e):
 ocs@last0:~$ last-pswitch 08w socket4 off
 ```
 
-## `last-watch-fits`
+## last-watch-fits
 [This](https://github.com/blumzi/LAST_tools/blob/main/bin/last-watch-fits) is work-in-progress.  It is meant to aleviate the burden of showing the captured images from the LAST pipeline.  It will watch for newly taken images (using the inotify mechanism) and display them using _ds9_.
