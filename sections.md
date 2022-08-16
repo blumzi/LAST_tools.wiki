@@ -230,6 +230,85 @@ This will:
 ## Matlab
 
 ## Network
+This section maintains a **_LAST_** machine's network configuration.
+
+### Required sections
+* None
+
+### Configuration file
+[MACmap](https://github.com/blumzi/LAST_tools/wiki/configfiles#macmap)
+
+### Details
+We chose to use a static network definition scheme, i.e. each **_LAST_** machine has its own configuration.  The alternative would have been to use a DHCP service.  We may still go that way, but not just yet.
+
+There are quite a number of ways for configuring the network on an Ubuntu 20.04 LTS machine, such as `netplan`, `NetworkManager`, etc.
+
+We chose to use `netplan`.  It is configured by a _YAML_ file (in our case `/etc/netplan/99_last_network.yaml`).  Here's how it looks on the machine last03e:
+```bash
+network:
+  version: 2
+  renderer: networkd
+    ethernets:
+      enp67s0:
+        dhcp4: false
+        addresses:
+         - 10.x.y.5/24
+        gateway4: 10.x.y.254
+        nameservers:
+            addresses: [a.b.c.d, x.y.z.u]
+            search: [wisdom.weizmann.ac.il, wismain.weizmann.ac.il, weizmann.ac.il]
+```
+Basically it says:
+* We'll use `networkd` as the renderer of this network configuration
+* We only configure the interface `enp67s0`, because that's the only one a **_LAST_** machine has.
+* We don't use DHCP
+* We apply one IPv4 address to the interface (derived from the MAC address and the MACmap).  The netmask is always /24.
+* The gateway is derived from the IP adress netpart and the hostpart 254 (that's the way we do things round here :-)
+* The name servers (DNS) and name search extensions are standard for the Weizmann Institute
+When we use `last-tool enforce network`
+
+Whenever we run `last-tool enforce network`:
+* The _YAML_ file is created based on the MACmap configuration
+* `netplan` is called to enforce it (`netplan apply`)
+
+Checking the network is a bit more elaborate.  Besides checking that the expected IPv4 address is configured on the Ethernet, it will also check reachability of a set of network assest we need for the regular **_LAST_** operations.  Here's what it may look like:
+
+```bash
+sudo last-tool check network
+```
+We get:
+```bash
+[SECT] Network
+[ OK ] Interface enp67s0 is properly configured
+[ OK ] Interface "enp67s0" is UP
+[ OK ] last-network: Can ping "last0".
+[ OK ] WIS-network:  Succeeded reaching the weizmann.ac.il network (got the http://euler1.weizmann.ac.il/catsHTM page)
+[ OK ] Internet:     Succeeded reaching the Internet (got the http://google.com page)
+[ OK ] last0 is reachable (ping)
+[ OK ] last01e is reachable (ping)
+[ OK ] last01w is reachable (ping)
+[ OK ] last02e is reachable (ping)
+[ OK ] last02w is reachable (ping)
+[ OK ] last06e is reachable (ping)
+[FAIL] last06w is NOT reachable (ping)
+[ OK ] last08e is reachable (ping)
+[ OK ] last08w is reachable (ping)
+[ OK ] pswitch01e is reachable (wget st0.xml)
+[ OK ] pswitch01w is reachable (wget st0.xml)
+[ OK ] pswitch02e is reachable (wget st0.xml)
+[ OK ] pswitch02w is reachable (wget st0.xml)
+[FAIL] pswitch06e is NOT reachable (wget st0.xml)
+[FAIL] pswitch06w is NOT reachable (wget st0.xml)
+[ OK ] pswitch08e is reachable (wget st0.xml)
+[ OK ] pswitch08w is reachable (wget st0.xml)
+```
+The bits in parantheses show what was actually tried.
+
+There may be quite a few reasons why things may FAIL:
+* The asset is down
+* The network to Neot Smadar may be dead
+* The remote web server may be down
+* Bad luck :-)
 
 ## Postgres
 We use the postgres DBMS (DataBase Management System) to store **_LAST_** stuff.  It is installed runs only on `last0`.  Any of the other **_LAST_** machines that wants to store/retrieve anything to/from the database can do this via the network interface.
