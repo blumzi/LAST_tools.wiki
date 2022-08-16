@@ -19,6 +19,6 @@
   * [User](https://github.com/blumzi/LAST_tools/wiki/sections#user)
 * [Bundled tools](https://github.com/blumzi/LAST_tools/wiki/tools)
   * [last-lights](https://github.com/blumzi/LAST_tools/wiki/tools#last-lights)
-  * [last-matlab](https://github.com/blumzi/LAST_tools/wiki/tools#last-matlab)
+  * [last-matlab](/blumzi/LAST_tools/wiki/tools#last-matlab)
   * [last-pipeline](https://github.com/blumzi/LAST_tools/wiki/tools#last-pipeline)
   * [last-pswitch](https://github.com/blumzi/LAST_tools/wiki/tools#last-pswitch)
