@@ -22,16 +22,58 @@ The _selected_sections_ will be topologically sorted as to accomodate their inte
 # Tachles
 These are the (currently) registered _sections_, in alphabetical order
 ## Apt
+### Required sections
+* [network](#network)
+
+### Policy
+* Install and maintain the local _apt_ sources lists and their respective _keys_.  This is the basis for installing the various Linux packages on the **_LAST_** machines
+* Make _apt_ use the Weizmann Institute's http proxy
+* Use Google's software repository and keys
+* Disable _apt_ auto-update.
+
+### Details
+#### Sources
+* For Ubuntu packages we use the default sources file (`/etc/apt/sources.list`)
+
+* We add the following sources (in `/etc/apt/sources.list.d`):
+  * Google (`google.list`) for things like `google-chrome`
+  * Postgres administration tools (`pgadmin4.list` and `pgdg.list`)
+  * Visual code IDE (`vcode.list`)
+
+#### HTTP proxy
+We edit the `Acquire::http::Proxy` lines in `/etc/apt/apt.conf`
+
+#### Updates
+We set both entries to `0` in `/etc/apt/apt.conf.d/20auto-upgrades`.
+
 ## Bios
+Tries to check or change the machine's BIOS.  Nothing much we can do though :-(
+### Required sections
+* None
+### Details
+This is an example of a machine (last03e) that doesn't have the right amount of memory installed.
+
+Command:
+```bash
+sudo last-tool check bios
+```
+Output:
+```bash
+[SECT] Bios
+[WARN] Wake-up is: Power Switch
+[FAIL] The machine has only 4 DIMMs of 32 GB each (instead of 8)
+```
+The warning is just a reminder of our wish to be able to set the BIOS to auto-boot when the power comes ON.  Unfortunately, we have not found a way to make it work( yet?).  It needs to be done manually.
+
 ## Catalogs
 Installs or maintains the Astronomical catalogs needed by LAST.
 ### Required sections
 * [filesystems](#filesystems)
 * [network](#network)
 ### Policy
-Make sure the Astronomical catalogs needed by LAST are installed locally on each-and-every machine.  They need to be installed locally for performance considerations
+Make sure the Astronomical catalogs needed by LAST are _installed_ locally and kept _up-to-date_ on each-and-every machine.  They need to be installed locally for performance considerations.
 ### Details
-The _GAIA_ and _MergedCAT_ catalogs are huge (half a TB). Copying them is time consuming, so the source lookup sequence is:
+The _GAIA_ and _MergedCAT_ catalogs are huge (half a TB).  Copying them is time consuming, so the source lookup sequence is:
 * A locally mounted LAST-CONTAINER (can be a removable disk)
 * A network accessible neighbor.  If `last-tool` is invoked on a machine within the Neot Smadar network (10.23.1.x) it will try to use the LAST-CONTAINER from last0 (auto-mounted).  If `last-tool` is invoked on a machine within the Neot Smadar Mockup network (10.23.3.x, at Weizmann), it will try to use _euler1_.
 
@@ -44,6 +86,28 @@ The _check_ method uses an `rsync` dry-run to check if files need to be copied t
 ## Filesystems
 
 ## Hostname
+Takes care of everything related to host names
+### Required sections
+* None
+### Configuration files
+* [MACmap](https://github.com/blumzi/LAST_tools/wiki/configfiles#MACmap)
+### Modus operandi
+All **_LAST_** machines and power switches have one single Ethernet interface.  This allows for a _one-to-one_ relation between their Ethernet MAC address and, respectively, their IP address and host name.
+
+#### Local machine's host name
+* The local machine's MAC address is looked up in the configuration file and the corresponding host name is set via `hostnamectl set-hostname ${hostname}`
+#### The `hosts` file
+At this point-in-time we use a static _name-to-IPaddress_ (and vice-versa) scheme, by using `/etc/hosts`.  In the future we may opt for a centralized/dynamic scheme like using DNS.
+
+The file is generated every time we use `last-tool enforce hostname`.  It will contain:
+* Entries for `localhost`
+* Some customary IPv6 addresses
+* Entries for all the lines in the MACmap file for the `10.23` network(s)
+
+When we use `last-tool check hostname` it will:
+* Check the current machine's name is last<mount#><side>, where <mount#> is a zero padded number in [1..12] and <side> is either 'e' or 'w'
+* Check there are `/etc/hosts` entries for all the expected **_LAST_** machines
+* The current machine's hostname is an alias of `localhost`
 
 ## Last-software
 Manages the software developed by the LAST software team.
