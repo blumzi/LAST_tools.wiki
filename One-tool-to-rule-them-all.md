@@ -13,9 +13,9 @@ The main utility in the bundle is `last-tool`, but there are some additional spe
 * Each _section_ has a pre-defined _policy_.
 * `last-tool` can either **show**, **check** or **enforce** the _policies_ of either all or just for a specified list of _sections_.
 * The _sections_ are inter-dependant.  For example, one can only enforce the policy for the **last-software** section if and only if:
-  1. The network works (the **network** _section_ was enforced).
-  2. The _git_ package is installed (the **ubuntu-packages** _section_ was enforced).
-  3. This, in turn, works only if _apt_ works (the **apt** _section_ has been enforced)
+  1. The network works (the [network](sections#network) _section_ was enforced).
+  2. The _git_ package is installed (the [ubuntu-packages](sections#ubuntu-packages) _section_ was enforced).
+  3. This, in turn, works only if _apt_ works (the [apt](sections#apt) _section_ has been enforced)
 * If we're sure we can disregard the inter-dependencies (e.g. we're sure that they have already been enforced before), we can run `last-tool` with the `--nodeps` (or `-n`) flag, to make things happen faster.
 
 The following command will show all the currently defined sections and their dependencies:
