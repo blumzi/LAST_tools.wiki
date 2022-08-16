@@ -21,7 +21,7 @@ The main utility in the bundle is `last-tool`, but there are some additional spe
 The following command will show all the currently defined sections and their dependencies:
 
 ```bash
-root@last06w:/home/ocs# last-tool list-sections
+last-tool list-sections
 ```
 Output:
 ```
@@ -62,7 +62,7 @@ We use `last-tool` to bring the **_basic_** installation to an **_operational_**
 There is a main-level help and each _section_ can have it's own specific help.  At this point-in-time this is what you get:
 
 ```bash
-root@last06w:/home/ocs# last-tool --help
+last-tool --help
 ```
 Output:
 ```
@@ -143,7 +143,7 @@ The idea is that files with a well known destination in the Linux file system re
 Here they are (well, at least _were_, today :-)
 
 ```bash
-ocs@last0:~$ tree /usr/local/share/last-tool/files
+tree /usr/local/share/last-tool/files
 ```
 Output:
 ```
