@@ -10,4 +10,4 @@ Usually a _service_:
 The list of **_LAST_** services is rather short, but may be growing in the future.
 
 ## last-pipeline
-This service runs the **_LAST_** pipeline which basically waits for images and processes then (is this the utmost simplification, or what?
+This service runs the **_LAST_** pipeline which basically waits for images and processes then (is this the utmost simplification, or what?)
