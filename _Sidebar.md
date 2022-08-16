@@ -9,7 +9,7 @@
   * [Filesystems](https://github.com/blumzi/LAST_tools/wiki/sections#filesystems)
   * [Hostname](https://github.com/blumzi/LAST_tools/wiki/sections#hostname)
   * [Last-software](https://github.com/blumzi/LAST_tools/wiki/sections#last-software)
-  * [Matlab](https://github.com/blumzi/LAST_tools/wiki/sections#matlab)
+  * [Matlab](sections#matlab)
   * [Network](https://github.com/blumzi/LAST_tools/wiki/sections#network)
   * [Postgres](https://github.com/blumzi/LAST_tools/wiki/sections#postgres)
   * [Profile](https://github.com/blumzi/LAST_tools/wiki/sections#profile)
