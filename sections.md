@@ -90,6 +90,17 @@ Manages the access to local and remote storage.
 * [network](#network)
 * [ubuntu-packages](#ubuntu-packages)
 
+### Policy
+The **_LAST_** machine names come in pairs, i.e. `last<M#><side>`, where:
+* `<M#>` is the mount number (zero padded to two positions)
+* `<side>` is either **e** (i.e. east) or **w** (i.e. west)
+
+Each **_LAST_** machine:
+* Mounts its local filesystems on `/last<M#><this-side>/data{1,2}`
+* Remotely mounts the peer machine's filesystems on `/last<M#><other-side>/data{1,2}`
+* Auto-mounts the **LAST-CONTAINER** from **last0** on `/mnt/last0/LAST-CONTAINER`
+
+
 ### Details
 Each **_LAST_** machine is equipped with local storage:
 ```bash
