@@ -143,7 +143,7 @@ When using `last-tool check filesystems` it check the configuration files are co
 For example:
 ```bash
 sudo last-tool --nodeps check filesystems
-'''
+```
 Output (on last01e):
 ```
 [SECT] Filesystems
