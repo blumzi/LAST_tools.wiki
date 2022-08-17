@@ -403,7 +403,7 @@ There may be quite a few reasons why things may FAIL:
 * Bad luck :-)
 
 ## Postgres
-We use the postgres DBMS (DataBase Management System) to store **_LAST_** stuff.  It is installed runs only on `last0`.  Any of the other **_LAST_** machines that wants to store/retrieve anything to/from the database can do this via the network interface.
+We use the postgres DBMS (DataBase Management System) to store **_LAST_** stuff.  It is installed and runs only on `last0`.  Any of the other **_LAST_** machines that wants to store/retrieve anything to/from the database can do this via the network interface.
 
 ## Profile
 
