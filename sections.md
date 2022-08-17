@@ -84,7 +84,88 @@ By using `rsync` we take care of situations when just a few files were updated a
 The _check_ method uses an `rsync` dry-run to check if files need to be copied to the local machine.
 
 ## Filesystems
+Manages the access to local and remote storage.
 
+### Required sections
+* [network](#network)
+* [ubuntu-packages](#ubuntu-packages)
+
+### Details
+Each **_LAST_** machine is equipped with local storage:
+```bash
+lsblk 
+```
+Output:
+```
+NAME        MAJ:MIN RM   SIZE RO TYPE MOUNTPOINT
+...
+sda           8:0    0  12.8T  0 disk 
+└─sda1        8:1    0  12.8T  0 part /last03e/data1
+sdb           8:16   0  12.8T  0 disk 
+└─sdb1        8:17   0  12.8T  0 part /last03e/data2
+sdc           8:32   0   5.5T  0 disk 
+└─sdc1        8:33   0   5.5T  0 part /last03e/data
+nvme0n1     259:0    0 232.9G  0 disk 
+├─nvme0n1p1 259:1    0   512M  0 part /boot/efi
+└─nvme0n1p2 259:2    0 232.4G  0 part /
+```
+There are:
+* Two 12.8TB HDDs (`sda` and `sdb`) - _Science_ storage (catalogs, images, etc.)
+* One SSD (`nvme0n1`) - _Operational_ storage (hold the operating system, home dirs, etc.)
+
+The central machine (**_last0_**) also has local storage
+```bash
+lsblk
+```
+Output:
+```
+NAME        MAJ:MIN RM   SIZE RO TYPE MOUNTPOINT
+...
+sda           8:0    0 931.5G  0 disk /last0/data1
+sdb           8:16   0   5.5T  0 disk /last0/data2
+nvme0n1     259:0    0 465.8G  0 disk 
+├─nvme0n1p1 259:1    0   512M  0 part /boot/efi
+└─nvme0n1p2 259:2    0 465.3G  0 part /
+```
+Again,
+* The `nvme0n1` SSD holds the _operational_ storage
+* The two HDDs `sda` and `sdb` hold the _science_ storage
+
+This `last-tool` section manages the following Linux configuration files:
+* `/etc/fstab` - local and remote mounting of filesystems
+* `/etc/exports` - exporting of local filesystems for NFS mount from remote machines
+* `/etc/auto.master.d/last0.autofs` - Instructs `autofs` to service accesses to `/last0` using the `/etc/auto.last0` map.
+* `/etc/auto.master.d/auto.last0` - Instructs `autofs` how and where to mount paths under `/last0`
+
+When using `last-tool enforce filesystems` the above mentioned configuration files are created and the relevant subsystems are restarted.
+
+When using `last-tool check filesystems` it check the configuration files are correct and that the actual storage is mounted accordingly.
+For example:
+```bash
+sudo last-tool --nodeps check filesystems
+'''
+Output (on last01e):
+```
+[SECT] Filesystems
+[ OK ] Directory /last01e/data exists
+[ OK ] Directory /last01e/data1 exists
+[ OK ] Directory /last01e/data2 exists
+[ OK ] Directory /last01w/data1 exists
+[ OK ] Directory /last01w/data2 exists
+[ OK ] Entry for /last01e/data in /etc/fstab exists and is valid
+[ OK ] Entry for /last01e/data1 in /etc/fstab exists and is valid
+[ OK ] Entry for /last01e/data2 in /etc/fstab exists and is valid
+[ OK ] Entry for /last01w/data1 in /etc/fstab exists and is valid
+[ OK ] Entry for /last01w/data2 in /etc/fstab exists and is valid
+[ OK ] Entry for /last01e/data1 in /etc/exports exists and is valid
+[ OK ] Entry for /last01e/data2 in /etc/exports exists and is valid
+[ OK ] Local filesystem /last01e/data is mounted (used: 1.1T, avail: 11T, percent: 9%)
+[ OK ] Local filesystem /last01e/data1 is mounted (used: 1.9T, avail: 3.3T, percent: 37%)
+[ OK ] Local filesystem /last01e/data2 is mounted (used: 1.5T, avail: 11T, percent: 13%)
+[ OK ] Remote filesystem /last01w/data1 is mounted (used: 1.7T, avail: 3.5T, percent: 34%)
+[ OK ] Remote filesystem /last01w/data2 is mounted (used: 1.8T, avail: 11T, percent: 15%)
+
+```
 ## Hostname
 Takes care of everything related to host names
 ### Required sections
@@ -324,16 +405,18 @@ Makes ssh work as expected on a **_LAST_** machine.
 * [ubuntu-packages](#ubuntu-packages) (because the ssh-server is not installed by default)
 
 ### Policy
-We need `ssh` to
+We need `ssh` to:
 * Work password-less between machines (specifically, the OCS messenger won't work otherwise).
 * Not ask any questions (like for unknown hosts)
 
 ### Details
 There are a few aspects:
 #### Client-side configuration
-We configure the client (in `etc/ssh/ssh_config`) to give up connections if the server does not reply within one minute (4 attempts at 15 seconds intervals).  
+We configure the client (in `/etc/ssh/ssh_config`) to give up connections if the server does not reply within one minute (4 attempts at 15 seconds intervals).
 
-_NOTE_: Scripts that don't want to wait one minute if the other side is dead may want to use the `timeout` tool
+_NOTE_:
+  Scripts that don't want to wait one minute if the other side is dead may want to use the `timeout` tool.
+
 #### Keys
 When using `last-tool enforce ssh`
 * The pre-defined SSH public keys are installed on the machine and added to the `authorized-keys` file.  This ensures password-less access between the **_LAST_** machines.
