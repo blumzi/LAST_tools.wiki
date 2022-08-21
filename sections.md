@@ -275,6 +275,8 @@ _Note_: The first column is the name of the repository.  It can be used to speci
 #### Update the AstroPack
 This will `git pull` the AstroPack repository, trying to bring the local repository to the same level as the one at github.
 
+_NOTE_: In order to keep-up with changing github tokens this _section_ will run a `git config --local remote.origin.url <URL>` where `<URL>` contains the current token.
+
 Run:
 ```bash
 sudo last-tool --nodeps enforce last-software --repo AstroPack
