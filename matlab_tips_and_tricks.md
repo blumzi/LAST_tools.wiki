@@ -8,7 +8,7 @@ This is what worked for me:
   * _`SansSerif`_, _`Plain`_, _`10`_
 * In **`Desktop text font`**
   * Untick **`Use system font`**
-  * Choose _`Serif`_, _`Plain`_, _`10`_)
+  * Choose _`Serif`_, _`Plain`_, _`10`_
   * Press **`Apply`** then **`OK`**
 
 NOTES:
