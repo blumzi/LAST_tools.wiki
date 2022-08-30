@@ -24,3 +24,5 @@
   * [last-pswitch](tools#last-pswitch)
 * [Services](services)  
   * [last-pipeline](services#last-pipeline)
+* [Tips and tricks](tips)  
+  * [Matlab](matlab_tips_and_tricks)
