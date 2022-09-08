@@ -26,3 +26,4 @@
   * [last-pipeline](services#last-pipeline)
 * [Tips and tricks](tips)  
   * [Matlab](matlab_tips_and_tricks)
+  * [Do something on all **LAST** machines](do_something_on_last_machines)
