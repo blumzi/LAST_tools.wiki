@@ -12,5 +12,6 @@ This is what worked for me:
   * Press **`Apply`** then **`OK`**
 
 NOTES:
-* I don't know how to fix this non-manually
+* I don't know how to fix this non-manually [Enrico: it may just require to change those entries inside a file in `~/.matlab/R2020b/`,
+  like `MatlabDesktop.xml`, or `matlab.prf`, or `matlab.settings`, or ... There are so many and I havn't investigated]
 * In **R2022a** this works by default
