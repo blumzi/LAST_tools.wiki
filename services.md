@@ -12,7 +12,7 @@ The list of **_LAST_** services is rather short, but may be growing in the futur
 ## last-pipeline
 This service runs the **_LAST_** pipeline which basically waits for images to be taken and processes them (is this the utmost simplification, or what? :-)
 
-The service is enabled by default, so it will be started when the machine boots and stooped when it shuts down.
+The service is enabled by default, so it will be started when the machine boots and stopped when it shuts down.
 
 As with all services, to get the current status use:
 ```bash
