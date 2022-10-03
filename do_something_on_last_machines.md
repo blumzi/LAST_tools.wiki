@@ -51,7 +51,7 @@ You get:
 * The commands are attempted under a timeout constraint (currently 5 seconds) in order to skip machines that are down (or catatonic)
 * You get both the `stdout` and `stderr` of the command
 
-### Example
+### Examples
 
 #### Which machines are up and for how long
 You type:
@@ -86,4 +86,10 @@ asocs: last08e
 
 asocs: last08w
  16:03:53 up 12 days,  9:14,  2 users,  load average: 4.44, 5.03, 5.34
+```
+
+#### Pull from all git repositories
+
+```
+~/bin/asroot -c "last-tool --nodeps enforce last-software"
 ```
