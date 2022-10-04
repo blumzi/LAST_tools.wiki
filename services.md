@@ -53,3 +53,48 @@ and to start it use:
 ```bash
 systemctl start last-pipeline
 ```
+
+## last-meteologger
+
+Runs *only* on last0. It's task is to run a matlab session which periodically reads from Davis and Arduino environment sensors, and records all their data continuously to the postgrep database `last-operational`.
+
+Normal status:
+
+```
+ocs@last0:~$ systemctl status last-meteologger
+● last-meteologger.service - LAST meteo logging service
+     Loaded: loaded (/etc/systemd/system/last-meteologger.service; enabled; vendor preset: enabled)
+     Active: active (running) since Thu 2022-09-22 15:08:00 UTC; 1 weeks 4 days ago
+   Main PID: 1153515 (last-meteologge)
+      Tasks: 124 (limit: 76928)
+     Memory: 1001.6M
+     CGroup: /system.slice/last-meteologger.service
+             ├─1153515 /bin/bash /usr/local/share/last-tool/bin/last-meteologger start
+             ├─1153516 /bin/bash /usr/local/bin/last-matlab -nodisplay -batch addpath("/home/ocs/matlab/AstroPack/matlab/startup");startup_LAST(false>
+             ├─1153536 /usr/local/MATLAB/R2020b/bin/glnxa64/MATLAB -nodisplay -batch addpath("/home/ocs/matlab/AstroPack/matlab/startup");startup_LAS>
+             └─1154507 /usr/local/MATLAB/R2020b/bin/glnxa64/matlab_helper /dev/pts/1 no
+
+Sep 22 15:08:17 last0 last-meteologger[1153536]: 15:08:17.725 [INF] DbConnection: open: Url: jdbc:postgresql://last0:5432/last_operational
+Sep 22 15:08:18 last0 last-meteologger[1153536]: 15:08:18.024 [INF] DbConnection: open: connect OK: jdbc:postgresql://last0:5432/last_operational
+Sep 22 15:08:18 last0 last-meteologger[1153536]: 15:08:18.040 [INF] DbConnection: open done
+Sep 23 15:24:29 last0 last-meteologger[1153536]: LogFile: Switching file, current size: 10000101, MaxFileSize: 10000000 - ~/log/AstroPackLog.log
+Sep 25 06:18:49 last0 last-meteologger[1153536]: LogFile: Switching file, current size: 10000043, MaxFileSize: 10000000 - ~/log/AstroPackLog.log
+Sep 26 21:13:08 last0 last-meteologger[1153536]: LogFile: Switching file, current size: 10000049, MaxFileSize: 10000000 - ~/log/AstroPackLog.log
+Sep 28 12:07:19 last0 last-meteologger[1153536]: LogFile: Switching file, current size: 10000046, MaxFileSize: 10000000 - ~/log/AstroPackLog.log
+Sep 30 03:01:38 last0 last-meteologger[1153536]: LogFile: Switching file, current size: 10000043, MaxFileSize: 10000000 - ~/log/AstroPackLog.log
+Oct 01 17:55:58 last0 last-meteologger[1153536]: LogFile: Switching file, current size: 10000049, MaxFileSize: 10000000 - ~/log/AstroPackLog.log
+Oct 03 08:50:09 last0 last-meteologger[1153536]: LogFile: Switching file, current size: 10000046, MaxFileSize: 10000000 - ~/log/AstroPackLog.log
+```
+
+Hints for checking the database (may be moved elsewhere):
+
+- using `psql --host=localhost --dbname=last_operational`
+
+- example queries: latest 4 points written
+
+```
+from sensors.arduino_in order by tstamp desc limit 4;
+from sensors.arduino_out order by tstamp desc limit 4;
+from sensors.davis order by tstamp desc limit 4;
+from sensors.enclosure order by tstamp desc limit 4;
+```
