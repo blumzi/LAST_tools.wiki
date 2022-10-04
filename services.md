@@ -56,7 +56,7 @@ systemctl start last-pipeline
 
 ## last-meteologger
 
-Runs *only* on last0. It's task is to run a matlab session which periodically reads from Davis and Arduino environment sensors, and records all their data continuously to the postgrep database `last-operational`.
+Runs *only* on last0. It's task is to run a matlab session which periodically reads from Davis and Arduino environment sensors, and from the enclosure PLC, and records all their data continuously to the postgrep database `last-operational`.
 
 Normal status:
 
