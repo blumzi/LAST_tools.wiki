@@ -127,8 +127,8 @@ Hints for checking the database (may be moved elsewhere):
 - example queries: latest 4 points written
 
 ```
-from sensors.arduino_in order by tstamp desc limit 4;
-from sensors.arduino_out order by tstamp desc limit 4;
-from sensors.davis order by tstamp desc limit 4;
-from sensors.enclosure order by tstamp desc limit 4;
+select * from sensors.arduino_in order by tstamp desc limit 4;
+select * from sensors.arduino_out order by tstamp desc limit 4;
+select * from sensors.davis order by tstamp desc limit 4;
+select * from sensors.enclosure order by tstamp desc limit 4;
 ```
