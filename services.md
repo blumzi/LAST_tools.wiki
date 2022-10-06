@@ -3,11 +3,12 @@
 Linux services are entities created, managed and monitored by the `systemd` daemon.  It has a configuration file that instructs `systemd` how to do all these wonderful things.
 
 Usually a _service_:
-* Can be enabled/disabled or started/stopped manually (or programatically) by using `systemctld`.
-* Will be automatically started when the machine boots and stopped when it shuts down.
-* If `systemd` is instructed to do so, it will be monitored and restarted it if it ever dies.
+* Can be **`enabled/disabled`** or **`started/stopped`** manually (or programatically) by using `systemctld`.
+* Will be automatically **`started`** when the machine boots and **`stopped`** when it shuts down.
+* If `systemd` is instructed to do so, it will **`monitor`** the service and restarted it if it ever dies.
 
 The list of **_LAST_** services is rather short, but may be growing in the future.
+
 
 ## last-pipeline
 This service runs the **_LAST_** pipeline which basically waits for images to be taken and processes them (is this the utmost simplification, or what? :-)
@@ -53,7 +54,40 @@ and to start it use:
 ```bash
 systemctl start last-pipeline
 ```
+## postgresql
+This is our database management server.  It should be running perpetually, ONLY on **last0**.
 
+This is a typical status query:
+```
+root@last0:/home/ocs# systemctl status postgresql
+● postgresql.service - PostgreSQL RDBMS
+     Loaded: loaded (/lib/systemd/system/postgresql.service; enabled; vendor preset: enabled)
+     Active: active (exited) since Sun 2022-09-11 17:02:42 UTC; 3 weeks 3 days ago
+   Main PID: 2116 (code=exited, status=0/SUCCESS)
+      Tasks: 0 (limit: 76928)
+     Memory: 0B
+     CGroup: /system.slice/postgresql.service
+
+Sep 11 17:02:42 last0 systemd[1]: Starting PostgreSQL RDBMS...
+Sep 11 17:02:42 last0 systemd[1]: Finished PostgreSQL RDBMS.
+```
+## grafana
+We use grafana to visualize the data gathered from our sensors.  To see them, point your browser to `10.23.1.25:3000`.
+
+This is a typical status:
+
+```
+systemctl status grafana-server
+● grafana-server.service - Grafana instance
+     Loaded: loaded (/lib/systemd/system/grafana-server.service; enabled; vendor preset: enabled)
+     Active: active (running) since Tue 2022-10-04 12:39:19 UTC; 1 day 20h ago
+       Docs: http://docs.grafana.org
+   Main PID: 2208940 (grafana-server)
+      Tasks: 70 (limit: 76928)
+     Memory: 154.1M
+     CGroup: /system.slice/grafana-server.service
+             └─2208940 /usr/sbin/grafana-server --config=/etc/grafana/grafana.ini --pidfile=/run/grafana/grafana-server.pid --packaging=deb cfg:default.paths.logs=/var/log/gr>
+```
 ## last-meteologger
 
 Runs *only* on last0. It's task is to run a matlab session which periodically reads from Davis and Arduino environment sensors, and from the enclosure PLC, and records all their data continuously to the postgres database `last-operational`.
