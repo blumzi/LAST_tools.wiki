@@ -24,6 +24,8 @@
   * [last-pswitch](tools#last-pswitch)
 * [Services](services)  
   * [last-pipeline](services#last-pipeline)
+  * [postgresql](services#last-postgresql)
+  * [grafana](services#last-grafana)
   * [last-meteologger](services#last-meteologger)
 * [Tips and tricks](tips)  
   * [Matlab](matlab_tips_and_tricks)
