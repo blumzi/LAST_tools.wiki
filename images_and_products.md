@@ -17,14 +17,14 @@ For example:
 # Viewing the images
 
 The viewing of the images produced by the **LAST** pipeline has been separated into two independent processes
-* A listener that watches for newly taken images to be completely writen and feeds them to the relevant viewer(s).  If no viewers are active when the image is complete, nothing happens.
+* A listener that watches for newly taken images to be completely written and feeds them to the relevant viewer(s).  If no viewers are active when the image is complete, nothing happens.
 * A viewer, independent from the listener, which can be activated by the user
 
 ## last-ds9-feeder
 The feeder:
 * Is a _Linux_ service, started when the machine boots and kept alive by _**systemd**_
 * Uses the _inotify_ mechanism to watch for closure events on `*.fits` files that have been open for writing.
-* When a `*.fits` file is completely writen, it finds out if any viewers are active on the local machine, using the `xpaaccess` tool. 
+* When a `*.fits` file is completely written, it finds out if any viewers are active on the local machine, using the `xpaaccess` tool. 
 * If viewers are active, it feeds the file to each of them, using the `xpaset` tool.
 * It no viewers are active, it keeps on listening
  
@@ -34,8 +34,8 @@ This tool opens two `ds9` viewers:
 * Another one running on the peer machine, but displaying on the local machine.
 
 This way:
-* `Ds9` viewers run on the same machine where the images are writen.
-* We avoid transfering of the actual image files (which are rather huge), between the machines.  Only the rendered images will be transfered on the network.
+* `Ds9` viewers run on the same machine where the images are written.
+* We avoid transferring of the actual image files (which are rather huge), between the machines.  Only the rendered images will be transferred on the network.
 
 For example, when running:
 ```
