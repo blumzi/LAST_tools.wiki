@@ -22,6 +22,7 @@
   * [last-lights](tools#last-lights)
   * [last-matlab](tools#last-matlab) 
   * [last-pswitch](tools#last-pswitch)
+  * [last-ds9](images#last-ds9)
 * [Services](services)  
   * [last-pipeline](services#last-pipeline)
   * [postgresql](services#last-postgresql)
