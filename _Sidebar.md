@@ -23,6 +23,7 @@
   * [last-matlab](tools#last-matlab) 
   * [last-pswitch](tools#last-pswitch)
   * [last-ds9](images_and_products#last-ds9)
+  * [last-parallel-rsync](tools#last-parallel-rsync)
 * [Services](services)  
   * [last-pipeline](services#last-pipeline)
   * [postgresql](services#last-postgresql)
