@@ -210,6 +210,7 @@ This tool will copy (or synchronize) a source directory with its backup area at 
 Intended use:
 * Manually when we need to backup something
 * Automatically via the [``last-rsync-watcher``](services#last-rsync-watcher) service
+* Periodically (TBD)
 
 Usage:
 ```
@@ -237,7 +238,7 @@ ocs@last12w:~$ last-parallel-rsync --help
      -x|--extra       - Specifies additional arguments to rsync (e.g. --exclude=...)
 ```
 
-If not specified, a default target area will be used (see the usage above).
+If not specified, a default target area will be used (see the usage above).  The intended backup area is **``euler1:/var/www/html/data``** (which is currently dead), for the meanwhile we use **``last@marvin:/BIGDATA/last/data/temp``**
 
 Mechanism:
 * The workload is deduced via an ``rsync`` _dry-run_ (gets a list of the files that need to be synchronized)
