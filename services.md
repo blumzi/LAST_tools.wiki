@@ -132,3 +132,32 @@ select * from sensors.arduino_out order by tstamp desc limit 4;
 select * from sensors.davis order by tstamp desc limit 4;
 select * from sensors.enclosure order by tstamp desc limit 4;
 ```
+
+## last-rsync-watcher
+
+Runs on all **LAST** machines (excluding ``last0``).
+
+Waits for the pipeline to mark directories as ``ready-for-transfer`` and copies/synchronizes them to a machine at the Weizmann Institute (currently _``marvin``_, eventually _``euler1``_).
+
+The utility uses the ``inotifywait`` mechanism to sense when files named ``.status`` get changed.  If the file:
+* contains a line with ``ready-for-transfer``, but
+* does not contain a line with ``transfered``
+
+a transfer is initiated, using the ``last-parallel-rsync`` utility.
+
+Normal status:
+```
+ocs@last12w:~$ systemctl status last-rsync-watcher
+● last-rsync-watcher.service - LAST image synchronization watcher
+     Loaded: loaded (/etc/systemd/system/last-rsync-watcher.service; enabled; vendor preset: enabled)
+     Active: active (running) since Wed 2023-02-15 13:05:44 UTC; 3s ago
+   Main PID: 479868 (last-rsync-watc)
+      Tasks: 3 (limit: 154332)
+     Memory: 2.2M
+     CGroup: /system.slice/last-rsync-watcher.service
+             ├─479868 /bin/bash /usr/local/share/last-tool/bin/last-rsync-watcher start
+             ├─479875 /bin/bash /usr/local/share/last-tool/bin/last-rsync-watcher start
+             └─479876 inotifywait --event close_write --monitor --recursive --format %w%f /last12w/data1 /last12w/data2
+
+Feb 15 13:05:44 last12w systemd[1]: Started LAST image synchronization watcher.
+```
