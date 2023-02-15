@@ -29,6 +29,7 @@
   * [grafana](services#last-grafana)
   * [last-meteologger](services#last-meteologger)
   * [last-ds9-feeder](images_and_products#last-ds9-feeder)
+  * [last-rsync-watcher](services#last-rsync-watcher)
 * [Images and products](images_and_products)
 * [Tips and tricks](tips)  
   * [Matlab](matlab_tips_and_tricks)
