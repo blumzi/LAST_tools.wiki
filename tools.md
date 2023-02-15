@@ -198,5 +198,7 @@ To turn off the power to the computer on socket4 (last08e):
 ocs@last0:~$ last-pswitch 08w socket4 off
 ```
 
-## last-watch-fits
-[This](https://github.com/blumzi/LAST_tools/blob/main/bin/last-watch-fits) is work-in-progress.  It is meant to aleviate the burden of showing the captured images from the LAST pipeline.  It will watch for newly taken images (using the inotify mechanism) and display them using _ds9_.
+## last-ds9
+[This](https://github.com/blumzi/LAST_tools/blob/main/bin/last-ds9) tool opens ``ds9`` viewers for the four cameras on the current mount (two on the current machine and two on the peer machine).
+
+As soon as an image is added to the ``new`` imaging area of a camera, the [``last-ds9-feeder``](services#last-ds9-feeder) service will render it on the respective ``ds9`` viewer.  If the viewer is not open, the image will not be displayed.
