@@ -202,3 +202,45 @@ ocs@last0:~$ last-pswitch 08w socket4 off
 [This](https://github.com/blumzi/LAST_tools/blob/main/bin/last-ds9) tool opens ``ds9`` viewers for the four cameras on the current mount (two on the current machine and two on the peer machine).
 
 As soon as an image is added to the ``new`` imaging area of a camera, the [``last-ds9-feeder``](services#last-ds9-feeder) service will render it on the respective ``ds9`` viewer.  If the viewer is not open, the image will not be displayed.
+
+## last-parallel-rsync
+
+This tool will copy (or synchronize) a source directory with its backup area at the Weizmann Institute.
+
+Intended use:
+* Manually when we need to backup something
+* Automatically via the [``last-rsync-watcher``](services#last-rsync-watcher) service
+
+Usage:
+```
+ocs@last12w:~$ last-parallel-rsync --help
+
+    Usage: last-parallel-rsync <source-directory> [<user@host>:]<target-directory>
+
+    The <source-directory> will be recursivelly synchronized with the <target-directory>.
+    Both source and target may reside on the current machine.
+
+    This utility:
+    - Uses an rsync 'dry-run' to get the list of out-of-date files
+       between the source and the target directories (a workload list).
+    - Splits the workload into chunks (maximum as many as the number of parallel processes)
+    - Starts the relevant number of rsync processes, one-per-chunk
+    - Waits for all the rsync processes to end.
+
+    Arguments:
+     -h|--help        - Show usage and exit
+     -q|--quiet       - Be quiet
+     -s|--source      - Specifies the source-directory
+     -f|--from        - Specifies the source-directory
+     -t|--to|--target - Specifies the target-directory (default: last@marvin:/BIGDATA/last/data/temp)
+     -p|--processes   - Specifies the number of processes to use (default: 10)
+     -x|--extra       - Specifies additional arguments to rsync (e.g. --exclude=...)
+```
+
+If not specified, a default target area will be used (see the usage above).
+
+Mechanism:
+* The workload is deduced via an ``rsync`` _dry-run_ (gets a list of the files that need to be synchronized)
+* The workload is split into as many chunks as the number of processes to be used (default: 10)
+* The processes are executed in parallel
+* The tool waits for all the processes to end
