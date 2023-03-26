@@ -9,7 +9,9 @@ ocs@last0:~$ last-<TAB><TAB>
 ```
 and you get:
 ```
-last-fetch-from-github  last-lights  last-matlab  last-pswitch  last-tool  last-watch-fits
+last-askpass            last-ds9                last-hosts              last-matlab-R2022a      last-tool
+last-asocs              last-ds9-feeder         last-lights             last-parallel-rsync
+last-asroot             last-fetch-from-github  last-matlab             last-pswitch
 ```
 
 Let's talk about them one-by-one!
@@ -297,6 +299,8 @@ ocs@last12w:~$ last-asocs --host last0 --host last01e --cmd uptime
 ```
 
 If the command contains more than one word, the argument should be quoted (_remember_: single quotes prevent expansion of file names and variables, while double quotes allow them, see ``man bash``).
+
+The default timeout is 2 seconds (to quickly skip over downed machines).  A different value can be specified with the ``--timeout`` parameter.
 
 Example:
 ```bash
