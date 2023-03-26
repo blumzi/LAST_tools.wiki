@@ -267,8 +267,10 @@ Example:
 ```bash
 ocs@last12w:~$ last-hosts --deployed
 last0 last01e last01w last02e last02w last03e last03w last04e last04w last05e last05w last06e last06w last08e last08w last10e last10w
-
 ```
+Useful for:
+* Knowing what's currently deployed.
+* Looping over a list of machines
 
 # ``last-asocs``
 Usage:
