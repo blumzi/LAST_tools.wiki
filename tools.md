@@ -245,3 +245,76 @@ Mechanism:
 * The workload is split into as many chunks as the number of processes to be used (default: 10)
 * The processes are executed in parallel
 * The tool waits for all the processes to end
+
+# ``last-hosts``
+Produces a list of the **LAST** hosts.
+
+Usage:
+```bash
+ocs@last12w:~$ last-hosts --help
+
+    Usage: last-hosts [-h|--help] [-d|--deployed] [-l|--lab] [-s|--stored] [-a|--all]
+
+    Produces a list of the currently installed (not necessarily running) machines.
+    -h|--help:     Shows this help and exits
+    -d|--deployed: Lists only the LAST machines that are known as deployed (default)
+    -l|--lab:      Lists only the LAST machines in the lab
+    -s|--stored:   Lists only the LAST machines in storage
+    -a|--all:      List all LAST machines
+```
+
+Example:
+```bash
+ocs@last12w:~$ last-hosts --deployed
+last0 last01e last01w last02e last02w last03e last03w last04e last04w last05e last05w last06e last06w last08e last08w last10e last10w
+
+```
+
+# ``last-asocs``
+Usage:
+```bash
+ocs@last12w:~$ last-asocs --help
+
+  Usage: last-asocs [-t|--timeout seconds] [[-H|--host <host>] ...] -c|--cmd command
+
+  Runs the specified command as ocs
+   on the specified hosts (default: last0,last01e,last01w,last02e,last02w,last03e,last03w,last04e,last04w,last05e,last05w,last06e,last06w,last08e,last08w,last10e,last10w)
+```
+
+Loops over a list of **LAST** hosts and runs the specified command on each of them (in the specified order).
+
+If no hosts are specified, the list produced by the command ``last-hosts --deployed`` is used.
+
+A subset of the **LAST** machines can be specified with one or more ``--host`` flags, as in:
+```bash
+ocs@last12w:~$ last-asocs --host last0 --host last01e --cmd uptime
+[INFO] >>> on last0
+ 11:59:46 up 1 day, 19:42,  5 users,  load average: 0.27, 0.46, 0.60
+[INFO] >>> on last01e
+ 11:59:47 up 4 days, 16:27,  2 users,  load average: 2.41, 2.27, 1.97
+```
+
+If the command contains more than one word, the argument should be quoted (_remember_: single quotes prevent expansion of file names and variables, while double quotes allow them, see ``man bash``).
+
+Example:
+```bash
+ocs@last12w:~$ last-asocs --host last10e --cmd 'ps aux | grep -i last- | grep -v grep'
+ocs      1485639  0.0  0.0   9764  2488 ?        Ss   Mar21   0:00 /bin/bash /usr/local/share/last-tool/bin/last-ds9-feeder start
+ocs      1485700  0.0  0.0  10280  2856 ?        S    Mar21   0:00 /bin/bash /usr/local/share/last-tool/bin/last-ds9-feeder start
+ocs      1485717  0.0  0.0  10280  2856 ?        S    Mar21   0:00 /bin/bash /usr/local/share/last-tool/bin/last-ds9-feeder start
+ocs      1485722  0.0  0.0   9764  1440 ?        S    Mar21   0:00 /bin/bash /usr/local/share/last-tool/bin/last-ds9-feeder start
+ocs      1485730  0.0  0.0   9764  1440 ?        S    Mar21   0:00 /bin/bash /usr/local/share/last-tool/bin/last-ds9-feeder start
+ocs      2666993  0.0  0.0   9768  3916 pts/11   S    06:21   0:00 /bin/bash /usr/local/bin/last-matlab
+```
+# ``last-asroot``
+Usage:
+```bash
+ocs@last12w:~$ last-asroot --help
+
+  Usage: last-asroot [-t|--timeout seconds] [[-H|--host <host>] ...] -c|--cmd command
+
+  Runs the specified command as root
+   on the specified hosts (default: last0,last01e,last01w,last02e,last02w,last03e,last03w,last04e,last04w,last05e,last05w,last06e,last06w,last08e,last08w,last10e,last10w)
+```
+
+Exactly the same as ``last-asocs`` but runs the command as the user ``root`` (superuser, **BEWARE**)
