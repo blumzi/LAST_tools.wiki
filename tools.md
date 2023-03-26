@@ -319,4 +319,4 @@ ocs@last12w:~$ last-asroot --help
    on the specified hosts (default: last0,last01e,last01w,last02e,last02w,last03e,last03w,last04e,last04w,last05e,last05w,last06e,last06w,last08e,last08w,last10e,last10w)
 ```
 
-Exactly the same as [``last-asocs``](tools#last-ocs) but runs the command as the user ``root`` (superuser, **BEWARE**)
+Exactly the same as [``last-asocs``](tools#last-asocs) but runs the command as the user ``root`` (superuser, **BEWARE**)
