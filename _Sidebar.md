@@ -12,7 +12,7 @@
   * [Matlab](sections#matlab)
   * [Network](sections#network)
   * [Postgres](sections#postgres)
-  * [Profile](/sections#profile)
+  * [Profile](sections#profile)
   * [Ssh](sections#ssh)
   * [Time](sections#time)
   * [Ubuntu-packages](sections#ubuntu-packages)
