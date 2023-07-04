@@ -241,6 +241,13 @@ Output:
                               This flag selects github-repos.<name> (default: github-repos)
 
 ```
+### Workspaces
+A workspace is a set of repositories, each with specific checkout parameters (e.g. branch, tag, etc.) which all work in unison to produce a coherent **LAST** software environment, as detailed in a `github-repos` file.
+
+The default `github-repos` file resides in `/usr/local/share/last-software/files/github-repos`.  This mapping is reserved for the **production** workspace.
+
+Another file may be specified with the `--space name` flag, which will select the file `/usr/local/share/last-software/files/github-repos.name`.
+We can thus maintain a variety of workspaces selectable by their name, each pertaining to different feature we are developing.
 
 ### Scenarios
 Here are some possible scenarios for using this section
