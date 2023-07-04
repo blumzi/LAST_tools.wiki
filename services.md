@@ -161,3 +161,9 @@ ocs@last12w:~$ systemctl status last-rsync-watcher
 
 Feb 15 13:05:44 last12w systemd[1]: Started LAST image synchronization watcher.
 ```
+
+## last-rsync-catchup
+This utility will be called periodically (daily at day-time) via ``cron``.
+
+It will attempt to upload to WIS pipeline products that were not uploaded by the ``last-rsync-watcher`` as soon as the were produced.
+Instead of watching for ``.status`` files being writen, it searches for ``.status`` files that contain a ``ready-for-transfer`` but not a ``transfered entry``.
