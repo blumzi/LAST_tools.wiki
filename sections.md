@@ -224,17 +224,21 @@ Output:
 [SECT] last-software
 
     Usage:
-        last-tool enforce|check|policy last-software -l|--list
+        last-tool enforce|check|policy last-software -l|--list [-s|--space <name>]
             - lists the managed LAST software repositories
 
-        last-tool enforce last-software [[-r|--repo <repo>] ...] [-R|--reclone]
+        last-tool enforce last-software [[-r|--repo <repo>] ...] [-R|--reclone] [-s|--space <name>]
             - clones or pulls the specified repos (default: all repos).
             - with --reclone, discards local changes and re-clones the repository(ies) - DANGEROUS
 
     Flags:
-        -l|--list         - list the LAST software repos
-        -r|--repo <repo>  - add <repo> to the selected list (default: all repos)
-        -R|--reclone      - discard local changes and re-clone the (selected) repos - OUCH!
+         -l|--list         - list the LAST software repos
+         -r|--repo <repo>  - add <repo> to the selected list (default: all repos)
+         -R|--reclone      - discard local changes and re-clone the (selected) repos - OUCH!
+         -e|--extras       - Handle the 'extras' (see below)
+        -ne|--no-extras    - Do not handle the 'extras' (see below)
+         -s|--space <name> - Workspaces are defined by their github-repos map (in /usr/local/share/last-software/files)
+                              This flag selects github-repos.<name> (default: github-repos)
 
 ```
 
