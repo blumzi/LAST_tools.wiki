@@ -21,27 +21,110 @@ systemctl status last-pipeline
 ```
 and get something like:
 ```bash
-ocs@last02e:~$ systemctl status last-pipeline
+ocs@last10e:~$ systemctl status last-pipeline
 ● last-pipeline.service - LAST pipeline service
-     Loaded: loaded (/etc/systemd/system/last-pipeline.service; enabled; vendor preset: enabled)
-     Active: failed (Result: exit-code) since Thu 2022-08-11 11:25:31 UTC; 4 days ago
-    Process: 2676738 ExecStart=/usr/local/share/last-tool/bin/last-pipeline start (code=exited, status=143)
-    Process: 2679329 ExecStop=/usr/bin/pkill -f last.pipeline.runPipeLAST (code=exited, status=1/FAILURE)
-   Main PID: 2676738 (code=exited, status=143)
+     Loaded: loaded (/etc/systemd/system/last-pipeline.service; linked; vendor preset: enabled)
+     Active: active (running) since Wed 2023-07-12 05:53:51 UTC; 1h 12min ago
+   Main PID: 544109 (last-pipeline)
+      Tasks: 142 (limit: 309042)
+     Memory: 124.8G
+     CGroup: /system.slice/last-pipeline.service
+             ├─544109 /bin/bash /usr/local/share/last-tool/bin/last-pipeline start
+             ├─544110 /bin/bash /usr/local/bin/last-matlab -nodisplay -batch D=pipeline.DemonLAST; D.Logger.Console=false; D.Logger.Syslog.ProgName='last-pipeline'; D.DataDir=1; D.main('Stop>
+             ├─544138 /usr/local/MATLAB/R2020b/bin/glnxa64/MATLAB -nodisplay -batch D=pipeline.DemonLAST; D.Logger.Console=false; D.Logger.Syslog.ProgName='last-pipeline'; D.DataDir=1; D.mai>
+             └─546080 /usr/local/MATLAB/R2020b/bin/glnxa64/matlab_helper /dev/pts/8 no
 
-Aug 11 11:25:29 last02e last-pipeline[2676739]: AstroPack startup addpath count: 23
-Aug 11 11:25:29 last02e last-pipeline[2676739]: AstroPack startup done: /home/ocs/matlab/AstroPack/matlab/startup/startup
-Aug 11 11:25:29 last02e last-pipeline[2676740]: AstroPack startup addpath count: 23
-Aug 11 11:25:29 last02e last-pipeline[2676740]: AstroPack startup done: /home/ocs/matlab/AstroPack/matlab/startup/startup
+Jul 12 06:13:17 last10e last-pipeline[544138]: [ERR] pipeline.DemonLAST try error: SWITCH expression must be a scalar or a character vector. / funname: convert.angular @ line: 241
+Jul 12 06:13:17 last10e last-pipeline[544138]: [ERR] Exception: id=MATLAB:badSwitchExpression msg=SWITCH expression must be a scalar or a character vector.
+Jul 12 06:13:17 last10e last-pipeline[544138]: [ERR] stack: Ind=1; FunName=convert.angular; line=241
+Jul 12 06:13:17 last10e last-pipeline[544138]: [ERR] stack: Ind=2; FunName=AstroWCS.interm2native; line=780
+Jul 12 06:13:17 last10e last-pipeline[544138]: [ERR] stack: Ind=3; FunName=AstroWCS.xy2sky; line=668
+Jul 12 06:13:17 last10e last-pipeline[544138]: [ERR] stack: Ind=4; FunName=astrometrySubImages; line=262
+Jul 12 06:13:17 last10e last-pipeline[544138]: [ERR] stack: Ind=5; FunName=singleRaw2proc; line=349
+Jul 12 06:13:17 last10e last-pipeline[544138]: [ERR] stack: Ind=6; FunName=multiRaw2procCoadd; line=381
+Jul 12 06:13:17 last10e last-pipeline[544138]: [ERR] stack: Ind=7; FunName=DemonLAST.main; line=1551
+Jul 12 06:13:18 last10e last-pipeline[544138]: [ERR] pipeline.DemonLAST: 20 images moved to failed directory
+troPack/matlab/startup/startup
 ```
 
-Unfortunately, it's dead :-(.  It'll take a while till it will run smoothly, let's be patient!
+Wow, there's a BUG to fix, joy!
 
-To disable the _service_ use:
+To get the service's log, use `journalctl` (which has a plethora of flags and options, for your enjoyment) for the `last-pipeline` systemctl unit.
+Something like:
+```
+ocs@last10e:~$ journalctl -q -u last-pipeline --since 2023-07-11
+```
+will produce:
+```
+Jul 11 00:21:55 last10e last-pipeline[433859]: [ERR] pipeline.DemonLAST try error: Cannot open the specified file. / funname: xxhash @ line: 27
+Jul 11 00:21:55 last10e last-pipeline[433859]: [ERR] Exception: id=MATLAB:mexFunction:cannotOpenFile msg=Cannot open the specified file.
+Jul 11 00:21:55 last10e last-pipeline[433859]: [ERR] stack: Ind=1; FunName=xxhash; line=27
+Jul 11 00:21:55 last10e last-pipeline[433859]: [ERR] stack: Ind=2; FunName=AstroDb.insert; line=679
+Jul 11 00:21:55 last10e last-pipeline[433859]: [ERR] stack: Ind=3; FunName=DemonLAST.main; line=1653
+Jul 11 00:21:56 last10e last-pipeline[433859]: [22B blob data]
+Jul 11 00:21:56 last10e last-pipeline[433859]: Unknown error occurred.
+Jul 11 00:21:56 last10e last-pipeline[433859]: Error in io.files.moveFiles (line 94)
+Jul 11 00:21:56 last10e last-pipeline[433859]:         movefile(Source, Destination{Ifile});
+Jul 11 00:21:56 last10e last-pipeline[433859]: Error in pipeline.DemonLAST/main (line 1716)
+Jul 11 00:21:56 last10e last-pipeline[433859]: [2B blob data]
+Jul 11 00:52:07 last10e last-pipeline[433860]: LogFile: Switching file, current size: 10000261, MaxFileSize: 10000000 - /last10e/data1/archive/LAST.01.10.01/log/LAST.01.10.01_20230710______log__Pipeline_.log
+Jul 11 02:19:22 last10e last-pipeline[433860]: LogFile: Switching file, current size: 10000261, MaxFileSize: 10000000 - /last10e/data1/archive/LAST.01.10.01/log/LAST.01.10.01_20230710______log__Pipeline_.log
+Jul 11 04:15:37 last10e last-pipeline[433860]: LogFile: Switching file, current size: 10000261, MaxFileSize: 10000000 - /last10e/data1/archive/LAST.01.10.01/log/LAST.01.10.01_20230710______log__Pipeline_.log
+Jul 11 07:12:20 last10e last-pipeline[433860]: LogFile: Switching file, current size: 10000047, MaxFileSize: 10000000 - /last10e/data1/archive/LAST.01.10.01/log/LAST.01.10.01_20230710______log__Pipeline_.log
+Jul 11 09:23:34 last10e last-pipeline[433860]: LogFile: Switching file, current size: 10000069, MaxFileSize: 10000000 - /last10e/data1/archive/LAST.01.10.01/log/LAST.01.10.01_20230710______log__Pipeline_.log
+Jul 11 13:31:00 last10e last-pipeline[433860]: LogFile: Switching file, current size: 10000573, MaxFileSize: 10000000 - /last10e/data1/archive/LAST.01.10.01/log/LAST.01.10.01_20230711______log__Pipeline_.log
+Jul 11 15:50:35 last10e last-pipeline[433860]: LogFile: Switching file, current size: 10000270, MaxFileSize: 10000000 - /last10e/data1/archive/LAST.01.10.01/log/LAST.01.10.01_20230711______log__Pipeline_.log
+Jul 11 17:45:41 last10e last-pipeline[433860]: LogFile: Switching file, current size: 10000272, MaxFileSize: 10000000 - /last10e/data1/archive/LAST.01.10.01/log/LAST.01.10.01_20230711______log__Pipeline_.log
+Jul 11 19:49:42 last10e last-pipeline[433860]: LogFile: Switching file, current size: 10000272, MaxFileSize: 10000000 - /last10e/data1/archive/LAST.01.10.01/log/LAST.01.10.01_20230711______log__Pipeline_.log
+Jul 11 21:58:54 last10e last-pipeline[433860]: LogFile: Switching file, current size: 10000272, MaxFileSize: 10000000 - /last10e/data1/archive/LAST.01.10.01/log/LAST.01.10.01_20230711______log__Pipeline_.log
+Jul 12 02:00:35 last10e last-pipeline[433860]: LogFile: Switching file, current size: 10000272, MaxFileSize: 10000000 - /last10e/data1/archive/LAST.01.10.01/log/LAST.01.10.01_20230711______log__Pipeline_.log
+Jul 12 04:57:55 last10e last-pipeline[433860]: LogFile: Switching file, current size: 10000272, MaxFileSize: 10000000 - /last10e/data1/archive/LAST.01.10.01/log/LAST.01.10.01_20230711______log__Pipeline_.log
+Jul 12 05:53:42 last10e last-pipeline[433860]: [ERR] pipeline.DemonLAST try error: Cannot open the specified file. / funname: xxhash @ line: 27
+Jul 12 05:53:42 last10e last-pipeline[433860]: [ERR] Exception: id=MATLAB:mexFunction:cannotOpenFile msg=Cannot open the specified file.
+Jul 12 05:53:42 last10e last-pipeline[433860]: [ERR] stack: Ind=1; FunName=xxhash; line=27
+Jul 12 05:53:42 last10e last-pipeline[433860]: [ERR] stack: Ind=2; FunName=AstroDb.insert; line=679
+Jul 12 05:53:42 last10e last-pipeline[433860]: [ERR] stack: Ind=3; FunName=DemonLAST.main; line=1653
+Jul 12 05:53:43 last10e last-pipeline[433860]: [22B blob data]
+Jul 12 05:53:43 last10e last-pipeline[433860]: Unknown error occurred.
+Jul 12 05:53:43 last10e last-pipeline[433860]: Error in io.files.moveFiles (line 94)
+Jul 12 05:53:43 last10e last-pipeline[433860]:         movefile(Source, Destination{Ifile});
+Jul 12 05:53:43 last10e last-pipeline[433860]: Error in pipeline.DemonLAST/main (line 1716)
+Jul 12 05:53:43 last10e last-pipeline[433860]:                                         'AddColValues',[AllSI(1).Key.CAMNUM AllSI(1).Key.MOUNTNUM ...
+Jul 12 05:53:43 last10e last-pipeline[433860]: [2B blob data]
+Jul 12 05:53:58 last10e last-pipeline[544138]: AstroPack startup addpath count: 32
+Jul 12 05:53:58 last10e last-pipeline[544138]: AstroPack startup done: /home/ocs/matlab/AstroPack/matlab/startup/startup
+Jul 12 05:53:58 last10e last-pipeline[544137]: AstroPack startup addpath count: 32
+Jul 12 05:53:58 last10e last-pipeline[544137]: AstroPack startup done: /home/ocs/matlab/AstroPack/matlab/startup/startup
+Jul 12 06:12:11 last10e last-pipeline[544137]: [ERR] pipeline.DemonLAST try error: Cannot open the specified file. / funname: xxhash @ line: 27
+Jul 12 06:12:11 last10e last-pipeline[544137]: [ERR] Exception: id=MATLAB:mexFunction:cannotOpenFile msg=Cannot open the specified file.
+Jul 12 06:12:11 last10e last-pipeline[544137]: [ERR] stack: Ind=1; FunName=xxhash; line=27
+Jul 12 06:12:11 last10e last-pipeline[544137]: [ERR] stack: Ind=2; FunName=AstroDb.insert; line=679
+Jul 12 06:12:11 last10e last-pipeline[544137]: [ERR] stack: Ind=3; FunName=DemonLAST.main; line=1657
+Jul 12 06:12:11 last10e last-pipeline[544137]: [22B blob data]
+Jul 12 06:12:11 last10e last-pipeline[544137]: Unknown error occurred.
+Jul 12 06:12:11 last10e last-pipeline[544137]: Error in io.files.moveFiles (line 94)
+Jul 12 06:12:11 last10e last-pipeline[544137]:         movefile(Source, Destination{Ifile});
+Jul 12 06:12:11 last10e last-pipeline[544137]: Error in pipeline.DemonLAST/main (line 1751)
+Jul 12 06:12:11 last10e last-pipeline[544137]:                             io.files.moveFiles(RawImageList, FN_Sci_Groups(Igroup).genFull('FullPath',FailedPath));
+Jul 12 06:12:11 last10e last-pipeline[544137]: [2B blob data]
+Jul 12 06:13:17 last10e last-pipeline[544138]: [ERR] pipeline.DemonLAST try error: SWITCH expression must be a scalar or a character vector. / funname: convert.angular @ line: 241
+Jul 12 06:13:17 last10e last-pipeline[544138]: [ERR] Exception: id=MATLAB:badSwitchExpression msg=SWITCH expression must be a scalar or a character vector.
+Jul 12 06:13:17 last10e last-pipeline[544138]: [ERR] stack: Ind=1; FunName=convert.angular; line=241
+Jul 12 06:13:17 last10e last-pipeline[544138]: [ERR] stack: Ind=2; FunName=AstroWCS.interm2native; line=780
+Jul 12 06:13:17 last10e last-pipeline[544138]: [ERR] stack: Ind=3; FunName=AstroWCS.xy2sky; line=668
+Jul 12 06:13:17 last10e last-pipeline[544138]: [ERR] stack: Ind=4; FunName=astrometrySubImages; line=262
+Jul 12 06:13:17 last10e last-pipeline[544138]: [ERR] stack: Ind=5; FunName=singleRaw2proc; line=349
+Jul 12 06:13:17 last10e last-pipeline[544138]: [ERR] stack: Ind=6; FunName=multiRaw2procCoadd; line=381
+Jul 12 06:13:17 last10e last-pipeline[544138]: [ERR] stack: Ind=7; FunName=DemonLAST.main; line=1551
+Jul 12 06:13:18 last10e last-pipeline[544138]: [ERR] pipeline.DemonLAST: 20 images moved to failed directory
+
+```
+
+To disable the _service_ (will not be started at boot) use:
 ```bash
 systemctl disable last-pipeline
 ```
-and to enable it use:
+and to enable (will be started at boot) it use:
 ```bash
 systemctl enable last-pipeline
 ```
