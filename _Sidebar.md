@@ -38,6 +38,7 @@
   * [last-rsync-watcher](services#last-rsync-watcher)
   * [last-rsync-catchup](services#last-rsync-catchup)
 * [Images and products](images_and_products)
+* [Logging](logging)
 * [Tips and tricks](tips)  
   * [Matlab](matlab_tips_and_tricks)
   * [Do something on all **LAST** machines](do_something_on_last_machines)
