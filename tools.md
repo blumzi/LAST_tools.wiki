@@ -239,7 +239,7 @@ ocs@last12w:~$ last-parallel-rsync --help
      -p|--processes   - Specifies the number of processes to use (default: 10)
      -x|--extra       - Specifies additional arguments to rsync (e.g. --exclude=...)
      -C|--check-all   - Checks whether ALL the local directories have been properly backed-up
-     -R|--remove      - Works ONLY with -C|--check-all.  If a local area was properly backed-up, it gets removed
+     -r|--remove      - Currently ignored. Works ONLY with -C|--check-all.  If a local area was properly backed-up, it gets removed
 ```
 
 If not specified, a default target area will be used (see the usage above).  The intended backup area is **``euler1:/var/www/html/data``** (which is currently dead), for the meanwhile we use **``last@marvin:/BIGDATA/last/data/temp``**
