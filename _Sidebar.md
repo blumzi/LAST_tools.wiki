@@ -30,7 +30,7 @@
     * [last-asocs](tools#last-asocs)
     * [last-asroot](tools#last-asroot)
   * Backup related
-    * [last-parallel-rsync](tools#last-parallel-rsync)
+    * [last-backup](tools#last-backup)
 * [Services](services)  
   * [last-pipeline](services#last-pipeline)
   * [postgresql](services#last-postgresql)
