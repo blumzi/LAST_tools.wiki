@@ -207,7 +207,7 @@ As soon as an image is added to the ``new`` imaging area of a camera, the [``las
 
 ## last-parallel-rsync
 
-This tool will copy (or synchronize) a source directory with its backup area at the Weizmann Institute.
+This tool will backup (or synchronize) a source directory to its backup area at the Weizmann Institute.
 
 Intended use:
 * Manually when we need to backup something
@@ -218,9 +218,9 @@ Usage:
 ```
 ocs@last12w:~$ last-parallel-rsync --help
 
-    Usage: last-parallel-rsync <source-directory> [<user@host>:]<target-directory>
+    Usage: last-parallel-rsync -f|--from|-s|--source <source-directory> -t|--to|--target [<user@host>:]<target-directory>
 
-    The <source-directory> will be recursivelly synchronized with the <target-directory>.
+    The <source-directory> will be backed up to the <target-directory>.
     Both source and target may reside on the current machine.
 
     This utility:
@@ -238,6 +238,8 @@ ocs@last12w:~$ last-parallel-rsync --help
      -t|--to|--target - Specifies the target-directory (default: last@marvin:/BIGDATA/last/data/temp)
      -p|--processes   - Specifies the number of processes to use (default: 10)
      -x|--extra       - Specifies additional arguments to rsync (e.g. --exclude=...)
+     -C|--check-all   - Checks whether ALL the local directories have been properly backed-up
+     -R|--remove      - Works ONLY with -C|--check-all.  If a local area was properly backed-up, it gets removed
 ```
 
 If not specified, a default target area will be used (see the usage above).  The intended backup area is **``euler1:/var/www/html/data``** (which is currently dead), for the meanwhile we use **``last@marvin:/BIGDATA/last/data/temp``**
