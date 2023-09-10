@@ -10,7 +10,7 @@ ocs@last0:~$ last-<TAB><TAB>
 and you get:
 ```
 last-askpass            last-ds9                last-hosts              last-matlab-R2022a      last-tool
-last-asocs              last-ds9-feeder         last-lights             last-parallel-rsync
+last-asocs              last-ds9-feeder         last-lights             last-backup
 last-asroot             last-fetch-from-github  last-matlab             last-pswitch
 ```
 
@@ -205,7 +205,7 @@ ocs@last0:~$ last-pswitch 08w socket4 off
 
 As soon as an image is added to the ``new`` imaging area of a camera, the [``last-ds9-feeder``](services#last-ds9-feeder) service will render it on the respective ``ds9`` viewer.  If the viewer is not open, the image will not be displayed.
 
-## last-parallel-rsync
+## last-backup
 
 This tool will backup (or synchronize) a source directory to its backup area at the Weizmann Institute.
 
@@ -216,9 +216,9 @@ Intended use:
 
 Usage:
 ```
-ocs@last12w:~$ last-parallel-rsync --help
+ocs@last12w:~$ last-backup --help
 
-    Usage: last-parallel-rsync -f|--from|-s|--source <source-directory> -t|--to|--target [<user@host>:]<target-directory>
+    Usage: last-backup -f|--from|-s|--source <source-directory> -t|--to|--target [<user@host>:]<target-directory>
 
     The <source-directory> will be backed up to the <target-directory>.
     Both source and target may reside on the current machine.
