@@ -45,3 +45,4 @@
   * [Matlab](matlab_tips_and_tricks)
   * [Do something on all **LAST** machines](do_something_on_last_machines)
   * [Get all log messages from previous ``last-...`` runs](get_last_logs)
+* [Cheat sheet](cheat-sheet)
