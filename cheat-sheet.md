@@ -1,6 +1,6 @@
 # What's the AstroPack version on all machines
 ```bash
-last-asocs --cmd 'cd matlab/AstroPack; git status
+last-asocs --cmd 'cd matlab/AstroPack; git status'
 ```
 
 # What's the status of the pipelines on all machines
