@@ -230,3 +230,46 @@ This utility will be called periodically (daily at day-time) via ``cron``.
 
 It will attempt to upload to WIS pipeline products that were not uploaded by the ``last-rsync-watcher`` as soon as the were produced.
 Instead of watching for ``.status`` files being writen, it searches for ``.status`` files that contain a ``ready-for-transfer`` but not a ``transfered entry``.
+
+# Services not yet managed by last-tool
+
+Additional services are being added since mid 2024, and they are not yet covered by last-tool - in the sense that there are no last-tool clauses for installing them correctly on new machines, to check their sanity and so on. This is **bad**.
+
+## redis-stack-server
+Redis is the in-memory database which we use to cache all operational parameters of the observing Units, so that they can be monitored
+by external clients. Additionally, we user Redis on last0 as a functional mailbox through which Units post target requests, which are
+fulfilled by the Scheduler process running on last0.
+
+This service (and the associated redis software) is installed on all LAST hosts. Specifics are described in https://github.com/blumzi/LAST_tools/issues/42.
+
+## hostinfo-to-redis
+This service enables a timer, which gets some host parameters like disk occupancy, available memory, CPU temperature, every 5 seconds,
+and writes them to specific hashes to the local Redis database. As such these parameters an be monitored and logged by clients
+piggybacking Redis.
+
+This service is installed on all LAST hosts. Specifics are described in [this Readme file](https://github.com/EastEriq/LAST_SuperunitMonitoring/tree/main/nodejs/system#hostinfo-to-redis---on-all-last-hosts).
+
+## cpuusage-to-redis
+This service gets the total CPU usage averaged on a 5 seconds period, and 
+writes it to the local Redis database too. Since the averaging process (using `mpstat`) must run continuously, this service
+needs to be distinct from the previous.
+
+This service is installed on all LAST hosts. Specifics are described in [this Readme](https://github.com/EastEriq/LAST_SuperunitMonitoring/tree/main/nodejs/system#cpuusage-to-redis---on-all-last-hosts) too.
+
+## dictatorZorg
+This service enables a webserver on last0. The webserver is built on `nodejs`, listens on port 8000, and was set up mainly
+to serve webpages with realtime monitoring information about the observatory.
+
+This service is installed only on last0. Specifics are described in https://github.com/blumzi/LAST_tools/issues/54 and in
+ [the Readme](https://github.com/EastEriq/LAST_SuperunitMonitoring/tree/main/nodejs/system#dictatorzorg---only-on-machines-serving-web-content-last0) mentioned above, too.
+
+## redis-to-clickhouse (**in developmnent, not yet to be installed**)
+The role of this service is to create historic logs of certain operational variables. Technically,
+this service is subscribed to all keyspace changes in the local Redis database, filters them according to some predefined
+criterion, and pushes the new values to certain clickhouse
+tables on last0. Analytic tools (to be built) will peruse this historical logs, and produce appropriate synoptic reports
+(see https://github.com/EastEriq/LAST_SuperunitMonitoring/issues/16).
+
+Once up to work, this service is intended for all LAST hosts attached to telescopes (but maybe also last0, if there is some value in logging host health parameters like CPU or disk info, monitored by the processes described above.
+
+Specifics are described for now in [this Readme)[https://github.com/EastEriq/LAST_SuperunitMonitoring/blob/main/python/Readme.md].
