@@ -39,6 +39,7 @@
   * [last-ds9-feeder](images_and_products#last-ds9-feeder)
   * [last-rsync-watcher](services#last-rsync-watcher)
   * [last-rsync-catchup](services#last-rsync-catchup)
+* [Further services](services#services-not-yet-managed-by-last-tool)
 * [Images and products](images_and_products)
 * [Logging](logging)
 * [Tips and tricks](tips)  
