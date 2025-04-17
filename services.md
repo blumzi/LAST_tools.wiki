@@ -273,3 +273,14 @@ tables on last0. Analytic tools (to be built) will peruse these historical logs,
 Once up to work, this service is intended for all LAST hosts attached to telescopes (but maybe also last0, if there is some value in logging host health parameters like CPU or disk info, monitored by the processes described above).
 
 Specifics are described for now in [this Readme](https://github.com/EastEriq/LAST_SuperunitMonitoring/blob/main/python/Readme.md).
+
+## LAST ToO Listener
+
+A daemon that listens for ToO alerts and processes them for automated scheduling. The daemon is a simple python while loop that runs on last0 and can be started with
+
+```
+source ~/python/LAST_TL_agent/.activate
+run_too_agent
+```
+
+Dedicated repo: https://github.com/RuslanKonno/LAST_TL
