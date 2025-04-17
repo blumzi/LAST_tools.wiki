@@ -263,13 +263,13 @@ to serve webpages with realtime monitoring information about the observatory.
 This service is installed only on last0. Specifics are described in https://github.com/blumzi/LAST_tools/issues/54 and in
  [the Readme](https://github.com/EastEriq/LAST_SuperunitMonitoring/tree/main/nodejs/system#dictatorzorg---only-on-machines-serving-web-content-last0) mentioned above, too.
 
-## redis-to-clickhouse (**in developmnent, not yet to be installed**)
+## redis-to-clickhouse (**in development, not yet to be installed**)
 The role of this service is to create historic logs of certain operational variables. Technically,
 this service is subscribed to all keyspace changes in the local Redis database, filters them according to some predefined
 criterion, and pushes the new values to certain clickhouse
 tables on last0. Analytic tools (to be built) will peruse this historical logs, and produce appropriate synoptic reports
 (see https://github.com/EastEriq/LAST_SuperunitMonitoring/issues/16).
 
-Once up to work, this service is intended for all LAST hosts attached to telescopes (but maybe also last0, if there is some value in logging host health parameters like CPU or disk info, monitored by the processes described above.
+Once up to work, this service is intended for all LAST hosts attached to telescopes (but maybe also last0, if there is some value in logging host health parameters like CPU or disk info, monitored by the processes described above).
 
-Specifics are described for now in [this Readme)[https://github.com/EastEriq/LAST_SuperunitMonitoring/blob/main/python/Readme.md].
+Specifics are described for now in [this Readme](https://github.com/EastEriq/LAST_SuperunitMonitoring/blob/main/python/Readme.md).
