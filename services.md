@@ -237,7 +237,7 @@ Additional services are being added since mid 2024, and they are not yet covered
 
 ## redis-stack-server
 Redis is the in-memory database which we use to cache all operational parameters of the observing Units, so that they can be monitored
-by external clients. Additionally, we user Redis on last0 as a functional mailbox through which Units post target requests, which are
+by external clients. Additionally, we use Redis on last0 as a functional mailbox through which Units post target requests, which are
 fulfilled by the Scheduler process running on last0.
 
 This service (and the associated redis software) is installed on all LAST hosts. Specifics are described in https://github.com/blumzi/LAST_tools/issues/42.
