@@ -207,48 +207,89 @@ As soon as an image is added to the ``new`` imaging area of a camera, the [``las
 
 ## last-backup
 
-This tool will backup (or synchronize) a source directory to its backup area at the Weizmann Institute.
+This tool backs-up source directories onto a backup area at the Weizmann Institute.
 
 Intended use:
 * Manually when we need to backup something
-* Automatically via the [``last-rsync-watcher``](services#last-rsync-watcher) service
-* Periodically (TBD)
+* Automatically via the [``last-products-watcher``](services#last-rsync-watcher) service
+* Periodically, the `ocs` user's crontab calls `last-backup --remove` daily.  This is the **daily sweep**.
+
+**LAST** visits:
+* Directories under `/<hostname>/data[12]` containing products of the **LAST** pipeline.
+* A successful **LAST** pipeline run creates a `.status` file with a `ready-for-transfer` line (including a time stamp).
+* As soon as the `ready-for-transfer` line is written to the `.status` file, the visit becomes a backup candidate.  The `last-products-watcher` service catches this event and initiates a `last-backup` of the visit.
+* A successful `last-backup` adds a `transfered` line to the `.status` file.
+* The **daily sweep** backs up visits that were not already `transfered` (missed by the `last-products-watcher` or simply failed for any reason)
 
 Usage:
 ```
 ocs@last12w:~$ last-backup --help
 
-    Usage: last-backup -f|--from|-s|--source <source-directory> -t|--to|--target [<user@host>:]<target-directory>
+    Usage: last-backup [flags] -s|--source|-f|--from <source-directory> [ -t|--to|--target [<user@host>:]<target-directory> ]
 
-    The <source-directory> will be backed up to the <target-directory>.
+    Either one or more <source-directories> may be specified with --source.
+    If no <source-directories> were specified, all the directories named */proc/* under /last01e/data[12] will
+     be considered
+
+    Every <source-directory> will be recursivelly synchronized with the <target-directory>.
     Both source and target may reside on the current machine.
 
     This utility:
-    - Uses an rsync 'dry-run' to get the list of out-of-date files
-       between the source and the target directories (a workload list).
+    - Uses an rsync 'dry-run' to get the list of files that differ between the source and the target directories (the workload).
     - Splits the workload into chunks (maximum as many as the number of parallel processes)
     - Starts the relevant number of rsync processes, one-per-chunk
     - Waits for all the rsync processes to end.
 
-    Arguments:
+    Exclusion pattern:
+        --exclude '*/raw' --exclude '*_sci_proc_Image_*' --exclude '*_sci_proc_Mask_*' --exclude '*_sci_proc_PSF_*'
+
+    Flags:
      -h|--help        - Show usage and exit
-     -q|--quiet       - Be quiet
-     -s|--source      - Specifies the source-directory
-     -f|--from        - Specifies the source-directory
-     -t|--to|--target - Specifies the target-directory (default: last@marvin:/BIGDATA/last/data/temp)
-     -p|--processes   - Specifies the number of processes to use (default: 10)
+
+     Source/destination:
+     -s|--source      - Specifies a source-directory (may be repeated)
+     -f|--from        - Same as -s|--source
+     -t|--to|--target - Specifies the target-directory (default: last@marvin.weizmann.ac.il:/BIGDATA/last/data/temp)
+     -F|--full        - Full backup, exclude only */raw (ignores the exclusion pattern)
+
+    Resources:
+     -j|--jobs N      - Run upto N jobs (default: 1) in parallel
+     -p|--processes   - Specifies the number of processes to use per job (default: 1)
      -x|--extra       - Specifies additional arguments to rsync (e.g. --exclude=...)
-     -C|--check-all   - Checks whether ALL the local directories have been properly backed-up
-     -r|--remove      - Currently ignored. Works ONLY with -C|--check-all.  If a local area was properly backed-up, it gets removed
+     -a|--age         - Specifies the aging period in hours (default: 36)
+
+     -r|--remove      - Remove source directory if it has been:
+                        - successfully transfered
+                        - ready-for-transfer for more than 36 hours
+
+    Status:
+     -S|--status      - Show current status
+     -R|--running     - Show running backup processes
+     -v|--verbose     - Bee more talkative (can be repeated to increase verbosity)
+
+    Cruelty:
+     -k|--kill        - Kills all existing last-backup processes
+
 ```
 
-If not specified, a default target area will be used (see the usage above).  The intended backup area is **``euler1:/var/www/html/data``** (which is currently dead), for the meanwhile we use **``last@marvin:/BIGDATA/last/data/temp``**
+* If not specified, the default target area is used (see `-t|--to`).
+* One or more backup candidates may be specified (see `-s|--source` or `-f|--from` in the usage above.  If none are specified `last-backup` will search the local storage for **LAST** visits as candidates for backup and/or removal (if `-r|--remove` was specified)
+* The resulting list of candidates is classified into
+  * backup candidates - **LAST** visits that are `ready-for-transfer` but not `transfered`
+  * removal candidates - **LAST** visits that 
+    * are marked as `transfered`
+    * verify as the same against the backup area 
+    * have been `ready-for-transfer` for more than the aging period
 
-Mechanism:
-* The workload is deduced via an ``rsync`` _dry-run_ (gets a list of the files that need to be synchronized)
-* The workload is split into as many chunks as the number of processes to be used (default: 10)
+A `job` is created for each backup candidate:
+* The workload is deduced via an ``rsync`` _dry-run_ (gets a list of the files that differ from the backup area)
+* The workload is split into as many chunks as the number of processes to be used (see `-p|--processes`, default: `1`)
 * The processes are executed in parallel
-* The tool waits for all the processes to end
+* The full details of the command that has been used, its statistics and exit status can be found on the backup area, in a `.info-...` directory.
+
+Up to as many `jobs` as specified with `-j|--jobs` (default: `1`) are run in parallel
+
+The `last-backup` tool waits for all the `jobs` to end
 
 # ``last-hosts``
 Produces a list of the **LAST** hosts.
