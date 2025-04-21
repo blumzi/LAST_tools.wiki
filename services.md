@@ -278,9 +278,10 @@ Specifics are described for now in [this Readme](https://github.com/EastEriq/LAS
 
 A daemon that listens for ToO alerts and processes them for automated scheduling. The daemon is a simple python while loop that runs on last0 and can be started with
 
+```bash
+source ~/python/LAST_TL_agent/.run_too_daemon.py
 ```
-source ~/python/LAST_TL_agent/.activate
-run_too_agent
-```
+
+This will source the environment, set all paths and aliases, and run `src/ingest_agent.py` in the background.
 
 Dedicated repo: https://github.com/RuslanKonno/LAST_TL
