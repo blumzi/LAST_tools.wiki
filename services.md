@@ -196,39 +196,39 @@ select * from sensors.davis order by tstamp desc limit 4;
 select * from sensors.enclosure order by tstamp desc limit 4;
 ```
 
-## last-rsync-watcher
+## last-products-watcher
 
 Runs on all **LAST** machines (excluding ``last0``).
 
-Waits for the pipeline to mark directories as ``ready-for-transfer`` and copies/synchronizes them to a machine at the Weizmann Institute (currently _``marvin``_, eventually _``euler1``_).
+Waits for the pipeline to mark directories as ``ready-for-transfer`` and backs them up to a machine at the Weizmann Institute (currently _``marvin``_).
 
 The utility uses the ``inotifywait`` mechanism to sense when files named ``.status`` get changed.  If the file:
 * contains a line with ``ready-for-transfer``, but
 * does not contain a line with ``transfered``
 
-a transfer is initiated, using the ``last-parallel-rsync`` utility.
+a transfer is initiated, using the ``last-backup`` utility.
 
 Normal status:
 ```
-ocs@last12w:~$ systemctl status last-rsync-watcher
+ocs@last12w:~$ systemctl status last-products-watcher
 ● last-rsync-watcher.service - LAST image synchronization watcher
-     Loaded: loaded (/etc/systemd/system/last-rsync-watcher.service; enabled; vendor preset: enabled)
+     Loaded: loaded (/etc/systemd/system/last-products-watcher.service; enabled; vendor preset: enabled)
      Active: active (running) since Wed 2023-02-15 13:05:44 UTC; 3s ago
-   Main PID: 479868 (last-rsync-watc)
+   Main PID: 479868 (last-products-watc)
       Tasks: 3 (limit: 154332)
      Memory: 2.2M
      CGroup: /system.slice/last-rsync-watcher.service
-             ├─479868 /bin/bash /usr/local/share/last-tool/bin/last-rsync-watcher start
-             ├─479875 /bin/bash /usr/local/share/last-tool/bin/last-rsync-watcher start
+             ├─479868 /bin/bash /usr/local/share/last-tool/bin/last-products-watcher start
+             ├─479875 /bin/bash /usr/local/share/last-tool/bin/last-products-watcher start
              └─479876 inotifywait --event close_write --monitor --recursive --format %w%f /last12w/data1 /last12w/data2
 
 Feb 15 13:05:44 last12w systemd[1]: Started LAST image synchronization watcher.
 ```
 
-## last-rsync-catchup
+## last-products-catchup
 This utility will be called periodically (daily at day-time) via ``cron``.
 
-It will attempt to upload to WIS pipeline products that were not uploaded by the ``last-rsync-watcher`` as soon as the were produced.
+It will attempt to upload to WIS pipeline products that were not uploaded by the ``last-products-watcher`` as soon as the were produced.
 Instead of watching for ``.status`` files being writen, it searches for ``.status`` files that contain a ``ready-for-transfer`` but not a ``transfered entry``.
 
 # Services not yet managed by last-tool
