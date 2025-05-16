@@ -276,7 +276,7 @@ Specifics are described for now in [this Readme](https://github.com/EastEriq/LAS
 
 ## LAST_nightly_report (planned)
 
-Timer, runs once every morning, launching a batch matlab instance which generates the synoptic night operations report, using
+Timer, runs once every morning, on last0 only. It launches a batch matlab instance which generates the synoptic night operations report, using
 the data which was stored during the previous night in the clickhouse database. The resulting html report is then served by Zorg.
 WIP in https://github.com/EastEriq/LAST_SuperunitMonitoring/tree/main/synoptics.
 
