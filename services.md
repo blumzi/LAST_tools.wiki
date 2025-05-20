@@ -231,7 +231,7 @@ This utility will be called periodically (daily at day-time) via ``cron``.
 It will attempt to upload to WIS pipeline products that were not uploaded by the ``last-products-watcher`` as soon as the were produced.
 Instead of watching for ``.status`` files being writen, it searches for ``.status`` files that contain a ``ready-for-transfer`` but not a ``transfered entry``.
 
-# Services not yet managed by last-tool
+# Services **not yet managed** by last-tool
 
 Additional services are being added since mid 2024, and they are not yet covered by last-tool - in the sense that there are no last-tool clauses for installing them correctly on new machines, to check their sanity and so on. This is **bad**.
 
@@ -263,22 +263,26 @@ to serve webpages with realtime monitoring information about the observatory.
 This service is installed only on last0. Specifics are described in https://github.com/blumzi/LAST_tools/issues/54 and in
  [the Readme](https://github.com/EastEriq/LAST_SuperunitMonitoring/tree/main/nodejs/system#dictatorzorg---only-on-machines-serving-web-content-last0) mentioned above, too.
 
-## redis_to_clickhouse (**in development, not yet to be installed**)
+## clickhouse
+
+Really, I do not know who installed it and how, but it is used as a database by the pipeline as well as by some of the following services.
+
+## redis_to_clickhouse
 The role of this service is to create historic logs of certain operational variables. Technically,
 this service is subscribed to all keyspace changes in the local Redis database, filters them according to some predefined
 criterion, and pushes the new values to certain clickhouse
 tables on last0. Analytic tools (to be built) will peruse these historical logs, and produce appropriate synoptic reports
 (see https://github.com/EastEriq/LAST_SuperunitMonitoring/issues/16).
 
-Once up to work, this service is intended for all LAST hosts attached to telescopes (but maybe also last0, if there is some value in logging host health parameters like CPU or disk info, monitored by the processes described above).
+This service is intended for all LAST hosts attached to telescopes and also last0, for logging host health parameters like CPU or disk info, monitored by the processes described above, as well as, in future, control data known only to last0 (like, meteorology).
 
 Specifics are described for now in [this Readme](https://github.com/EastEriq/LAST_SuperunitMonitoring/blob/main/python/Readme.md).
 
-## LAST_nightly_report (planned)
+## LAST_nightly_report
 
-Timer, runs once every morning, on last0 only. It launches a batch matlab instance which generates the synoptic night operations report, using
+Timer, runs once every morning at 04:30 UT, on last0 only. It launches a batch matlab instance which generates the synoptic night operations report, using
 the data which was stored during the previous night in the clickhouse database. The resulting html report is then served by Zorg.
-WIP in https://github.com/EastEriq/LAST_SuperunitMonitoring/tree/main/synoptics.
+See https://github.com/EastEriq/LAST_SuperunitMonitoring/tree/main/synoptics.
 
 ## LAST ToO Listener
 
