@@ -286,6 +286,6 @@ See https://github.com/EastEriq/LAST_SuperunitMonitoring/tree/main/synoptics.
 
 ## LAST ToO Listener
 
-A daemon that listens for ToO alerts and processes them for automated scheduling. The daemon is a simple python while loop that runs on last0 and can managed via systemctl using `last-too-daemon` which runs `src/ingest_agent.py` in the background.
+A daemon that listens for ToO alerts and processes them for automated scheduling. The daemon is a simple python while loop that runs on last0 and can be managed via systemctl using `last-too-daemon` which runs `src/ingest_agent.py` in the background.
 
 Dedicated repo: https://github.com/RuslanKonno/LAST_TL
