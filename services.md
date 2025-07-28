@@ -284,7 +284,7 @@ Timer, runs once every morning at 04:30 UT, on last0 only. It launches a batch m
 the data which was stored during the previous night in the clickhouse database. The resulting html report is then served by Zorg.
 See https://github.com/EastEriq/LAST_SuperunitMonitoring/tree/main/synoptics.
 
-## LAST ToO Listener
+## last-too-daemon
 
 A daemon that listens for ToO alerts and processes them for automated scheduling. The daemon is a simple python while loop that runs on last0 and can be managed via systemctl using `last-too-daemon` which runs `src/ingest_agent.py` in the background.
 
