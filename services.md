@@ -294,3 +294,5 @@ Dedicated repo: https://github.com/RuslanKonno/LAST_TL
 
 A demon which runs the matlab process containing the `telescope.Scheduler` object, which dispatches the observation targets
 to the LAST Units requesting them. On last0 only. Installation details are described in https://github.com/PolishookDavid/LAST_OCS/tree/gledmagicwater/Scheduler-service.
+
+This service reserves the udp port 12000, on which it listens for LAST_Messenger datagrams.
