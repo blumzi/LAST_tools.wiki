@@ -289,3 +289,8 @@ See https://github.com/EastEriq/LAST_SuperunitMonitoring/tree/main/synoptics.
 A daemon that listens for ToO alerts and processes them for automated scheduling. The daemon is a simple python while loop that runs on last0 and can be managed via systemctl using `last-too-daemon` which runs `src/ingest_agent.py` in the background.
 
 Dedicated repo: https://github.com/RuslanKonno/LAST_TL
+
+## LAST_Scheduler
+
+A demon which runs the matlab process containing the `telescope.Scheduler` object, which dispatches the observation targets
+to the LAST Units requesting them. On last0 only. Installation details are described in https://github.com/PolishookDavid/LAST_OCS/tree/gledmagicwater/Scheduler-service.
