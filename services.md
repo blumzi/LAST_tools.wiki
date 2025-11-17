@@ -151,7 +151,7 @@ systemctl status grafana-server
      CGroup: /system.slice/grafana-server.service
              └─2208940 /usr/sbin/grafana-server --config=/etc/grafana/grafana.ini --pidfile=/run/grafana/grafana-server.pid --packaging=deb cfg:default.paths.logs=/var/log/gr>
 ```
-## last-meteologger
+## ~~last-meteologger~~ **OBSOLESCED -- replaced by last-safety-demon or something like that, but that will be obsolesced too**
 
 Runs *only* on last0. It's task is to run a matlab session which periodically reads from Davis and Arduino environment sensors, and from the enclosure PLC, and records all their data continuously to the postgres database `last-operational`.
 
@@ -231,11 +231,16 @@ This utility will be called periodically (daily at day-time) via ``cron``.
 It will attempt to upload to WIS pipeline products that were not uploaded by the ``last-products-watcher`` as soon as the were produced.
 Instead of watching for ``.status`` files being writen, it searches for ``.status`` files that contain a ``ready-for-transfer`` but not a ``transfered entry``.
 
+## ~~last-enclosurelogger~~ **OBSOLESCED and disabled**: to be removed from last-tool's management.
+
+Runs a matlab process, which monitors the status of the enclosure via the `obs.enclosure` class, and pushes the results to postgresql.
+
 # Services **not yet managed** by last-tool
 
 Additional services are being added since mid 2024, and they are not yet covered by last-tool - in the sense that there are no last-tool clauses for installing them correctly on new machines, to check their sanity and so on. This is **bad**.
 
 ## redis-stack-server
+
 [Redis](https://redis.io/) is the in-memory database which we use to cache all operational parameters of the observing Units,
 so that they can be monitored by external clients. Additionally, we use Redis on last0 as a functional mailbox through which
 Units post target requests, which are fulfilled by the Scheduler process running on last0.
@@ -243,6 +248,7 @@ Units post target requests, which are fulfilled by the Scheduler process running
 This service (and the associated redis software) is installed on all LAST hosts. Specifics are described in https://github.com/blumzi/LAST_tools/issues/42.
 
 ## hostinfo-to-redis
+
 This service enables a timer, which gets some host parameters like disk occupancy, available memory, CPU temperature, every 5 seconds,
 and writes them to specific hashes to the local Redis database. As such these parameters an be monitored and logged by clients
 piggybacking Redis.
@@ -296,3 +302,15 @@ A demon which runs the matlab process containing the `telescope.Scheduler` objec
 to the LAST Units requesting them. On last0 only. Installation details are described in https://github.com/PolishookDavid/LAST_OCS/tree/gledmagicwater/Scheduler-service.
 
 This service reserves the udp port 12000, on which it listens for LAST_Messenger datagrams.
+
+## last_enclosure_control
+
+A demon which runs the matlab process containing the `obs.enclosure` object, which handles the communication with the enclosure PLC.
+This demon implements the second level safeties of the enclosure, like commanding the roof to close at sunrise, or if there is no
+communication between the demon and the PLC, or between last0.
+
+This service reserves the udp port 12001, on which it listens for LAST_Messenger datagrams. Enclosure commands can be sent to the demon by means of it, like e.g. for opening or closing a section.
+
+This service is installed only on last0. Specifics are described in this
+[Readme](https://github.com/EastEriq/LAST_EnclosureControl/blob/main/last-enclosure-service/Readme.md)
+and in the [install notes](https://github.com/EastEriq/LAST_EnclosureControl/blob/main/last-enclosure-service/install.md)
