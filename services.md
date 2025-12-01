@@ -314,3 +314,14 @@ This service reserves the udp port 12001, on which it listens for LAST_Messenger
 This service is installed only on last0. Specifics are described in this
 [Readme](https://github.com/EastEriq/LAST_EnclosureControl/blob/main/last-enclosure-service/Readme.md)
 and in the [install notes](https://github.com/EastEriq/LAST_EnclosureControl/blob/main/last-enclosure-service/install.md)
+
+## motion
+
+[motion](https://motion-project.github.io/) is a convenient tool for streaming webcam videos. Actually, something more than that (for instance it can detect image changes and record movies when triggered), but anyway convenient for us and very easily installed.
+
+We run motion as a service on all computers on which we have webcams installed. Currently this means {last0, last1e, last1w, last5e, last5w. last6w, last8e}, but the list could change anytime.
+We have configured motion on each of these hosts for webstreaming the video content on port 8080.
+[This readme](https://github.com/EastEriq/LAST_SuperunitMonitoring/blob/main/motion/Readme.md) describes various details.
+
+We then use dictatorZorg (see above) as an aggregator and port forwarder, so that it serves a dedicated webpage (on port 8000, in turn),
+so that the video content is visible by any host in WIS. 
