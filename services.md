@@ -324,4 +324,15 @@ We have configured motion on each of these hosts for webstreaming the video cont
 [This readme](https://github.com/EastEriq/LAST_SuperunitMonitoring/blob/main/motion/Readme.md) describes various details.
 
 We then use dictatorZorg (see above) as an aggregator and port forwarder, so that it serves a dedicated webpage (on port 8000, in turn),
-so that the video content is visible by any host in WIS. 
+so that the video content is visible by any host in WIS.
+
+## last-deadUnitWatchdog
+
+This service is intended for detecting the situation described known as
+[dead Unit master](https://github.com/EranOfek/LAST_issues/issues/144) and
+to correct it, recreating the Unit master matlab process, and reissuing
+the last observation command.
+
+[This readme](https://github.com/PolishookDavid/LAST_OCS/blob/gledmagicwater/UnitWatchdog/Readme.md) describes how it is installed.
+
+The service is installed on all **east** last computers, which are the ones on which the matlab Unit master is run.
