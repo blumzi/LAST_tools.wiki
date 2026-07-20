@@ -31,6 +31,8 @@
     * [last-asroot](tools#last-asroot)
   * Backup related
     * [last-backup](tools#last-backup)
+  * Pipeline recovery
+    * [last-requeue-failed](tools#last-requeue-failed)
 * [Services](services)  
   * [last-pipeline](services#last-pipeline)
   * [postgresql](services#last-postgresql)

@@ -291,6 +291,68 @@ Up to as many `jobs` as specified with `-j|--jobs` (default: `1`) are run in par
 
 The `last-backup` tool waits for all the `jobs` to end
 
+## last-requeue-failed
+
+When the **LAST** pipeline fails to process a file, it moves it from the per-camera `new/` directory into a sibling `failed/` directory (both live directly under `archive/LAST.01.NN.CC/`, alongside `raw/`, `proc/`, etc.) instead of leaving it for re-processing. `last-requeue-failed` moves files back from `failed/` into `new/`, filtered by a reference-time threshold, so the pipeline picks them up again.
+
+Intended use:
+* Manually, after fixing whatever caused a batch of pipeline failures, to requeue the affected files for reprocessing.
+* Runs locally on whichever **LAST** machine holds the data — it does not ssh out to other hosts.
+* Can target one or more cameras (numbered 1-4, the last field of a `LAST.01.NN.CC` tag). A requested camera not physically present on the current host is skipped with a warning, not an error — so the same invocation can be used uniformly across `e` and `w` hosts.
+
+Usage:
+```
+ocs@last05e:~$ last-requeue-failed --help
+
+Usage: last-requeue-failed --newer<XY> TIMESPEC -c CAMERAS [-n] [-l LOGFILE] [-h]
+
+  Moves files from failed/ into new/, within the archive directory of each
+  requested camera on this host, for files whose reference time is newer
+  than TIMESPEC. Only files directly inside failed/ are considered (no
+  recursion). A file already present in new/ under the same name is left
+  in failed/ untouched (never overwritten).
+
+  --newerat TIMESPEC   file's access time is newer than TIMESPEC
+  --newerBt TIMESPEC   file's birth time is newer than TIMESPEC
+  --newerct TIMESPEC   file's inode change time is newer than TIMESPEC
+  --newermt TIMESPEC   file's modification time is newer than TIMESPEC
+                       (exactly one of the above is required; TIMESPEC is
+                       passed straight to find(1), so anything find/date
+                       accepts works, e.g. "2 days ago", "2026-07-15 14:00".
+                       This host's clock is UTC.)
+
+  -c, --cameras LIST   comma-separated camera numbers to process, each in
+                       {1,2,3,4} (the last field of a LAST.01.NN.CC tag).
+                       A camera not physically present on this host is
+                       skipped with a warning, not an error.
+  -n, --dry-run        show what would be moved; move nothing
+  -l, --log FILE       log file (default: /tmp/last-requeue-failed_<timestamp>_<pid>.log)
+  -h, --help           show this help message
+
+Examples:
+  # Preview only: what would move for cameras 1 and 2, modified in the last 2 days
+  last-requeue-failed --newermt '2 days ago' -c 1,2 -n
+
+  # Actually requeue camera 1's files modified in the last 2 days
+  last-requeue-failed --newermt '2 days ago' -c 1
+
+  # All four cameras, using an absolute UTC cutoff (e.g. since a known outage start)
+  last-requeue-failed --newermt '2026-07-18 20:00:00' -c 1,2,3,4
+
+  # Use inode change time instead of modification time
+  last-requeue-failed --newerct '6 hours ago' -c 3
+
+  # Custom log file instead of the default /tmp location
+  last-requeue-failed --newermt '1 day ago' -c 2,4 -l /var/log/last-requeue-failed_manual.log
+```
+
+* `--newerXY` mirrors `find`(1)'s own `-newerXY` predicate (`X` = access/Birth/change/modify, `Y` = literal time), so it inherits `find`'s date parsing rather than reimplementing it — anything `find`/`date` accepts works, including relative strings like `"2 days ago"`.
+* Only files directly inside `failed/` are considered (no recursion into subdirectories).
+* A file already present under the same name in `new/` is left untouched in `failed/` (never overwritten) and logged as a skipped collision.
+* Since `failed/` and `new/` are siblings on the same filesystem, moving a file is a fast local rename, not a copy.
+* Guarded by a single-instance lock (`/var/lock/last-requeue-failed.lock`) so overlapping runs don't race.
+* Not (yet) part of the `last-tool` Debian package — it's installed ad hoc via `last-asroot` (see [Distribution](distributing-last-tool)). Source: [`bin/last-requeue-failed`](https://github.com/blumzi/LAST_tools/blob/main/bin/last-requeue-failed).
+
 # ``last-hosts``
 Produces a list of the **LAST** hosts.
 
