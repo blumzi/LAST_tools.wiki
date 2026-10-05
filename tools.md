@@ -351,7 +351,7 @@ Examples:
 * A file already present under the same name in `new/` is left untouched in `failed/` (never overwritten) and logged as a skipped collision.
 * Since `failed/` and `new/` are siblings on the same filesystem, moving a file is a fast local rename, not a copy.
 * Guarded by a single-instance lock (`/var/lock/last-requeue-failed.lock`) so overlapping runs don't race.
-* Not (yet) part of the `last-tool` Debian package — it's installed ad hoc via `last-asroot` (see [Distribution](distributing-last-tool)). Source: [`bin/last-requeue-failed`](https://github.com/blumzi/LAST_tools/blob/main/bin/last-requeue-failed).
+* Distributed by the `last-tool` Debian package (linked into `/usr/local/bin`, like the other tools). Source: [`bin/last-requeue-failed`](https://github.com/blumzi/LAST_tools/blob/main/bin/last-requeue-failed).
 
 # ``last-hosts``
 Produces a list of the **LAST** hosts.
